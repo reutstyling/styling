@@ -60,7 +60,7 @@ textarea{min-height:90px;resize:vertical}
   <p class="sub">להכיר את עצמך דרך הבגדים, בצעדים קטנים.</p>
   <div class="tabs" id="tabs"></div>
   <div id="v"></div>
-  <p class="foot"><button class="btn ghost" id="mb" style="font-size:12px;padding:6px 12px" onclick="setMode(S.mode=='deep'?'light':'deep')"></button> <button class="btn ghost" style="font-size:12px;padding:6px 12px" onclick="S.seen=0;render()">על האפליקציה</button></p>
+  <p class="foot"><button class="btn ghost" id="mb" style="font-size:12px;padding:6px 12px" onclick="setMode(S.mode=='deep'?'light':'deep')"></button> <button class="btn ghost" style="font-size:12px;padding:6px 12px" onclick="S.seen=0;render()">על האפליקציה</button> <button class="btn ghost" style="font-size:12px;padding:6px 12px" onclick="BM='';BK=null;tab('backup');window.scrollTo(0,0)">💾 גיבוי ושחזור</button></p>
   <p class="foot">כלי להתבוננות עצמית, אינו תחליף לטיפול. אפשר לדלג על כל שאלה.</p>
 </div>
 <script>
@@ -252,7 +252,7 @@ R.insp=function(){var n=IC?S.insp.filter(function(x){return x.id==IC})[0]:null,h
  S.insp.slice().reverse().forEach(function(x){h+='<div class="card"><img class="ph" src="'+gI(x.id)+'"><div class="sws">'+x.cols.map(function(c){return dot(c)}).join("")+'</div>'+(x.tags.length?'<p class="mute">'+x.tags.map(function(k){return CATS[k]}).join(" · ")+'</p>':'')+(x.note?'<p>'+esc(x.note)+'</p>':'')+(x.link?'<p class="mute">'+lnk(x.link,"המקור ↗")+'</p>':'')+'<div class="row"><button class="btn" onclick="comp('+x.id+')">'+(IC==x.id?'סגירה':'נסי להרכיב דומה')+'</button><button class="btn ghost" style="flex:none" onclick="delI('+x.id+')">מחיקה</button></div></div>'});
  h+='<div class="card"><h2>🛍️ רשימת קניות</h2><p class="mute">פריטים שחסרים לך. אפשר לצרף קישור לחנות.</p>'+S.shop.map(function(s){return '<div class="piece" style="display:block"><div style="display:flex"><span>'+esc(s.t)+(s.u?' · '+lnk(s.u,"לחנות ↗"):'')+'</span><button class="x" onclick="delS('+s.id+')">×</button></div>'+(s.u?'':'<div class="row" style="margin-top:6px"><input id="u'+s.id+'" placeholder="הדביקי קישור"><button class="btn ghost" style="flex:none" onclick="setU('+s.id+')">שמירה</button></div>')+'</div>'}).join("")+'<div class="row" style="margin-top:8px"><input id="st" placeholder="פריט שבא לי"><input id="su" placeholder="קישור (לא חובה)"></div><button class="btn" style="width:100%" onclick="addShop()">הוספה לרשימה</button></div>';
  return h};
-R.intro=function(){return '<div class="card"><h2>ברוכה הבאה 🌸</h2><p>סטיילינג מהלב עוזרת להכיר את עצמך דרך הבגדים, בצעדים קטנים ובלי לחץ.</p><p><b>מה אפשר לעשות כאן:</b></p><p class="mute">להרכיב לוקים מהפריטים שיש לך כבר בארון, לקבל השראה, לבחור במסע שבו תוכלי להתחבר לעצמך דרך הבגדים שלך.</p><p><b>איפה נשמר המידע:</b></p><p class="mute">הכל נשמר רק בדפדפן של המכשיר הזה. אין חשבון, ואף אחד אחר לא רואה את התשובות והתמונות שלך. אם תחליפי מכשיר או תנקי את היסטוריית הדפדפן, הנתונים יימחקו.</p><p><b>חשוב לדעת:</b></p><p class="mute">האפליקציה היא כלי להתבוננות עצמית, ואינה תחליף לטיפול. אפשר לדלג על כל שאלה, ואם עולה משהו קשה, כדאי לדבר עם איש או אשת מקצוע.</p><button class="btn" style="width:100%" onclick="S.seen=1;sv();render()">בואי נתחיל</button></div>'};
+R.intro=function(){return '<div class="card"><h2>ברוכה הבאה 🌸</h2><p>סטיילינג מהלב עוזרת להכיר את עצמך דרך הבגדים, בצעדים קטנים ובלי לחץ.</p><p><b>מה אפשר לעשות כאן:</b></p><p class="mute">להרכיב לוקים מהפריטים שיש לך כבר בארון, לקבל השראה, לבחור במסע שבו תוכלי להתחבר לעצמך דרך הבגדים שלך.</p><p><b>איפה נשמר המידע:</b></p><p class="mute">הכל נשמר רק בדפדפן של המכשיר הזה. אין חשבון, ואף אחד אחר לא רואה את התשובות והתמונות שלך. אם תחליפי מכשיר או תנקי את היסטוריית הדפדפן, הנתונים יימחקו, ולכן כדאי לשמור מדי פעם גיבוי בכפתור “גיבוי ושחזור” בתחתית המסך.</p><p><b>חשוב לדעת:</b></p><p class="mute">האפליקציה היא כלי להתבוננות עצמית, ואינה תחליף לטיפול. אפשר לדלג על כל שאלה, ואם עולה משהו קשה, כדאי לדבר עם איש או אשת מקצוע.</p><button class="btn" style="width:100%" onclick="S.seen=1;sv();render()">בואי נתחיל</button></div>'};
 R.light=function(){
  return '<div class="card"><h2>🌸 הלוק היומי שלי</h2><p class="mute">בחרי הזדמנות, ואם בא לך, גם איך את רוצה להרגיש.</p><div class="sws" id="ocs"></div><details'+(EM!="none"?' open':'')+'><summary>מה בא לי להרגיש היום? (לא חובה)</summary><div class="emos" id="emos" style="margin-top:8px"></div></details><button class="btn" style="width:100%;margin-top:8px" onclick="gen()">הרכיבי לי לוק</button><div id="out"></div></div>'+
  '<div class="card"><h2>רוצה להעמיק?</h2><p class="mute">מסע שאלות קצר, צעד קטן כל יום ומעקב אחרי איך את מרגישה בבגדים שלך. אפשר לחזור הנה בכל רגע.</p><button class="btn ghost" onclick="setMode(\'deep\')">להתחיל את המסע</button></div>'};
@@ -377,6 +377,35 @@ function add(){var n=$("nm").value.trim();if(!n&&!ITP)return;if(!n)n=CATS[$("cat
  ITP=null;XC=[];NR="";S.items.push(it);sv();render();CM=""}
 function del(id){S.items=S.items.filter(function(i){return i.id!=id});try{localStorage.removeItem("lookitem"+id)}catch(e){}sv();render()}
 function demo(){[["חולצת פשתן","top","לבן",0,"hug"],["טופ בגוון ורוד","top","ורוד"],["ג׳ינס ישר","pants","ג׳ינס",0,"hide"],["חצאית מידי","skirt","ירוק",0,"memory"],["שמלה אדומה","dress","אדום",1,"stage"],["ז׳קט בלייזר","jacket","שחור",0,"armor"],["סניקרס לבנות","shoes","לבן"],["צעיף כתום","acc","כתום"],["עגילים גדולים","acc","צהוב",1]].forEach(function(x){S.items.push({id:Date.now()+Math.random(),name:x[0],cat:x[1],col:x[2],dare:!!x[3],role:x[4]||""})});sv();render()}
+var BK=null,BM="";
+function bkKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^look(item|img)/.test(k))a.push(k)}}catch(e){}return a}
+function bkName(){return "styling-backup-"+today()+".json"}
+function bkBlob(){S.lastBk=today();sv();var im={};bkKeys().forEach(function(k){try{im[k]=localStorage.getItem(k)}catch(e){}});
+ return new Blob([JSON.stringify({app:"styling-mehalev",v:1,d:today(),S:S,img:im})],{type:"application/json"})}
+function bkSave(){try{var u=URL.createObjectURL(bkBlob()),a=document.createElement("a");a.href=u;a.download=bkName();document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);BM="✓ קובץ הגיבוי ירד למכשיר, בתיקיית ההורדות ("+bkName()+"). כדאי להעביר אותו גם למקום בטוח, כמו דרייב או מייל לעצמך."}catch(e){BM="לא הצלחתי ליצור קובץ גיבוי. אפשר לנסות את הכפתור “שליחה לעצמי”."}render()}
+function bkShare(){var f;try{f=new File([bkBlob()],bkName(),{type:"application/json"})}catch(e){BM="השליחה לא נתמכת במכשיר הזה. אפשר להשתמש ב“הורדת קובץ גיבוי”.";render();return}
+ if(!navigator.canShare||!navigator.canShare({files:[f]})){BM="השליחה לא נתמכת במכשיר הזה. אפשר להשתמש ב“הורדת קובץ גיבוי”.";render();return}
+ navigator.share({files:[f],title:"גיבוי סטיילינג מהלב"}).then(function(){BM="✓ הגיבוי נשלח.";render()}).catch(function(){})}
+function bkRead(f){if(!f)return;var r=new FileReader();r.onload=function(){var d=null;try{d=JSON.parse(r.result)}catch(e){}
+ if(!d||d.app!="styling-mehalev"||!d.S||!Array.isArray(d.S.items)){BK=null;BM="הקובץ הזה לא נראה כמו גיבוי של סטיילינג מהלב. כדאי לבדוק שבחרת את הקובץ הנכון.";render();return}
+ BK=d;BM="";render()};r.onerror=function(){BM="לא הצלחתי לקרוא את הקובץ.";render()};r.readAsText(f)}
+function bkRestore(){var d=BK;if(!d)return;var old={},ok=true,ks=bkKeys();
+ try{ks.forEach(function(k){old[k]=localStorage.getItem(k);localStorage.removeItem(k)});Object.keys(d.img||{}).forEach(function(k){if(/^look(item|img)/.test(k))localStorage.setItem(k,d.img[k])})}
+ catch(e){ok=false;try{Object.keys(d.img||{}).forEach(function(k){localStorage.removeItem(k)});Object.keys(old).forEach(function(k){localStorage.setItem(k,old[k])})}catch(e2){}}
+ if(!ok){BM="אין מספיק מקום בדפדפן כדי לשחזר את כל התמונות. שום דבר לא השתנה.";render();return}
+ Object.keys(S).forEach(function(k){delete S[k]});Object.assign(S,{items:[],bye:[],lvl:1,log:[],ans:[],wish:[],insp:[],shop:[],ch:null,msg:""},d.S);S.seen=1;mig();if(!S.mode)S.mode="deep";sv();
+ BK=null;P=null;EI=null;IC=null;PI=null;BM="✓ השחזור הושלם. כל מה שהיה בגיבוי מ־"+esc(d.d||"")+" חזר.";render()}
+R.backup=function(){var ni=S.items.length,nt=S.ans.length+S.log.length,ph=bkKeys().length;
+ var h='<div class="card"><h2>💾 גיבוי ושחזור</h2><p class="mute">כל מה שכתבת והכנסת נשמר רק במכשיר הזה. קובץ גיבוי שומר עותק של הכל: הארון, התמונות, התשובות, היומן ורשימות האומץ והקניות. כך אפשר לשחזר אם משהו נמחק, או לעבור לטלפון חדש.</p>';
+ if(BM)h+='<div class="quote">'+BM+'</div>';
+ h+='<p><b>מה יש עכשיו במכשיר:</b> '+ni+' בגדים, '+ph+' תמונות, '+nt+' תשובות ורשומות ביומן.</p><p class="mute">'+(S.lastBk?'הגיבוי האחרון נשמר ב־'+S.lastBk+'.':'עוד לא נשמר גיבוי.')+'</p>';
+ h+='<button class="btn" style="width:100%;margin-bottom:8px" onclick="bkSave()">הורדת קובץ גיבוי</button>';
+ if(navigator.canShare)h+='<button class="btn ghost" style="width:100%" onclick="bkShare()">שליחה לעצמי (וואטסאפ, מייל, דרייב)</button>';
+ h+='<p class="mute" style="margin-top:10px">הקובץ מכיל את התשובות האישיות שלך. כדאי לשמור אותו במקום שרק לך יש גישה אליו.</p></div>';
+ h+='<div class="card"><h2>שחזור מגיבוי</h2>';
+ if(!BK)h+='<p class="mute">בחרי קובץ גיבוי ששמרת קודם (קובץ שמתחיל ב־styling-backup).</p><input type="file" accept=".json,application/json" onchange="bkRead(this.files[0])">';
+ else{var b=BK.S;h+='<p>בקובץ הגיבוי מ־<b>'+esc(BK.d||"")+'</b> יש '+b.items.length+' בגדים, '+Object.keys(BK.img||{}).length+' תמונות ו־'+((b.ans||[]).length+(b.log||[]).length)+' תשובות ורשומות ביומן.</p><div class="quote"><p><b>שימי לב:</b> השחזור מחליף את כל מה שיש עכשיו באפליקציה במכשיר הזה בתוכן של הגיבוי. אם יש כאן משהו חדש שלא נמצא בגיבוי, כדאי קודם להוריד גיבוי של המצב הנוכחי.</p></div><div class="row" style="margin-top:10px"><button class="btn" onclick="bkRestore()">כן, לשחזר</button><button class="btn ghost" onclick="BK=null;render()">ביטול</button></div>'}
+ return h+'<button class="btn ghost" style="margin-top:8px" onclick="BK=null;BM=\'\';tab(\'today\')">חזרה לאפליקציה</button></div>'};
 ld();mig();if(!S.mode)S.mode=(S.log.length||S.ans.length)?"deep":"light";render();
 if("serviceWorker" in navigator&&location.protocol=="https:")try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
 </script>
