@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סטיילינג מהלב</title>
-<meta name="claude:search" content="סטיילינג מהלב: אפליקציית סטיילינג תרפי בעברית לנשים. מוסיפים בגדים מהארון, עונים על שאלות מנחות על הקשר בין בגד לרגש, מקבלים כל יום צעד קטן לפתיחות לחוויה (צבע חדש, אקססורי, פריט שלא מעזים ללבוש) ועוקבים אחרי ההתקדמות. נראית כמו יומן אישי רך וצבעוני.">
+<meta name="claude:search" content="סטיילינג מהלב: אפליקציית סטיילינג תרפי בעברית לנשים. מוסיפים בגדים מהארון, עונים על שאלות מנחות על הקשר בין בגד לרגש, מקבלים כל יום צעד קטן לפתיחות לחוויה (צבע חדש, אקססורי, פריט שלא מעזים ללבוש) ועוקבים אחרי ההתקדמות. מסלול עדין לבגדים ששמורים לגוף או לחיים אחרים מלווה החלטה אם להחזיר, לשמור או להיפרד בתודה. לכל בגד אפשר לתת תפקיד רגשי (שריון, חיבוק, מסתור, במה) ולראות מפה רגשית של הארון. נראית כמו יומן אישי רך וצבעוני.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#b4506f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#fbf6f1;--card:#fff;--ink:#2b2327;--mute:#7a6d73;--accent:#b4506f;--accent2:#f3dfe6;--line:#eadfd9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1619;--card:#272024;--ink:#f4ebee;--mute:#b2a3a9;--accent:#e58aa8;--accent2:#3a2630;--line:#3a2f34}}
@@ -46,6 +50,7 @@ textarea{min-height:90px;resize:vertical}
 .pc{background:linear-gradient(135deg,var(--accent2),var(--card));border:1px solid var(--line);border-radius:22px;padding:20px;text-align:center;margin-bottom:8px}.pc h2{margin:2px 0 10px}
 .th{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line)}
 .ph{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-bottom:8px;background:var(--bg)}
+.bar{display:grid;grid-template-columns:8.6em 1fr 2.6em;align-items:center;gap:8px;font-size:14px;margin-bottom:6px}.bar span{white-space:nowrap}.bar u{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;background:var(--accent)}.bar b{text-align:end;font-weight:600;color:var(--mute)}
 .foot{text-align:center;color:var(--mute);font-size:12px;margin-top:20px}
 </style>
 </head>
@@ -97,7 +102,36 @@ var PATHS=[
 "מה הדבר הכי גרוע שיכול לקרות, ומה הדבר הכי טוב?",
 "באיזה מקום בטוח היית מוכנה לנסות אותו: בבית, עם חברה קרובה, בבוקר מוקדם?",
 "מהו הצעד הקטן ביותר שנראה לך אפשרי השבוע?"]}];
-var S={items:[],lvl:1,log:[],ans:[],wish:[],insp:[],shop:[],ch:null,msg:""},T="today",P=null,FP=0,EM="none";
+var ROLE={armor:{e:"🛡️",n:"שריון",d:"מגן עליי"},hug:{e:"🤗",n:"חיבוק",d:"מנחם ועוטף אותי"},hide:{e:"🌫️",n:"מסתור",d:"עוזר לי שלא יראו אותי"},stage:{e:"🎭",n:"במה",d:"עוזר לי שיראו אותי"},memory:{e:"📷",n:"זיכרון",d:"מחזיק סיפור, אדם או תקופה"},someday:{e:"⏳",n:"פעם / מתישהו",d:"שמור לגוף או לחיים אחרים"}};
+var RQ={armor:"הרבה מהבגדים שלך הם שריון. ממה הם מגינים עלייך? ובאיזה מקום, או עם מי, היית רוצה להרשות לעצמך להוריד קצת את השריון?",
+hug:"הרבה מהבגדים שלך הם חיבוק. מה בך צריך נחמה בתקופה הזאת? ויש מקום שבו היית רוצה גם להיראות, ולא רק להיות עטופה?",
+hide:"הרבה מהבגדים שלך עוזרים לך לא להיראות. ממה הם שומרים עלייך? ואיפה בחיים היית רוצה שיראו אותך קצת יותר?",
+stage:"הרבה מהבגדים שלך הם במה. מה את רוצה שיראו כשאת לובשת אותם? ויש לך בגדים לימים שבהם בא לך לנוח מהמבט?",
+memory:"הארון שלך מחזיק הרבה זיכרונות. איזה מהם עוד חי בך היום, ואיזה אולי מחכה לפרידה?",
+someday:"הרבה בגדים בארון מחכים לגוף אחר או לחיים אחרים. מה עובר עלייך כשאת פוגשת אותם בכל פעם שאת פותחת את הארון? אפשר להחזיר בגד כזה לחיים, לשמור אותו כמזכרת, או להיפרד ממנו בתודה."};
+var RMISS={hug:"אין בארון בגד שמחבק אותך. איזה בגד יכול להיות הראשון כזה? אולי כבר יש אחד, ורק עוד לא שמת לב.",stage:"אין בארון בגד שהוא במה. יש חלק בך שהיה רוצה שיראו אותו?",armor:"אין בארון בגד שהוא שריון. ברגעים מאתגרים, מה עוזר לך להרגיש מוגנת?"};
+var NR="",ER="",RSK=[];
+function rch(cur,k){return Object.keys(ROLE).map(function(r){var o=ROLE[r];return '<button class="emo'+(cur==r?' on':'')+'" style="padding:6px 10px;font-size:13px" onclick="setR(\''+k+'\',\''+r+'\')">'+o.e+' '+o.n+'</button>'}).join("")+'<div class="mute" style="width:100%">'+(cur?ROLE[cur].e+' '+ROLE[cur].n+': '+ROLE[cur].d:'מה הבגד עושה בשבילך? אפשר לבחור תפקיד אחד, או לדלג.')+'</div>'}
+function setR(k,r){if(k=="N"){NR=NR==r?"":r;$("rn").innerHTML=rch(NR,"N")}else{ER=ER==r?"":r;$("re").innerHTML=rch(ER,"E")}}
+function qR(id,r){var it=byId(id);if(it){it.role=it.role==r?"":r;sv()}render()}
+function rq(id,r,cur){return '<button class="emo'+(cur==r?' on':'')+'" style="padding:6px 10px;font-size:13px" onclick="qR('+id+',\''+r+'\')">'+ROLE[r].e+' '+ROLE[r].n+'</button>'}
+function rTag(i){return ROLE[i.role]?' · '+ROLE[i.role].e+' '+ROLE[i.role].n:''}
+function mapQ(){var tg=S.items.filter(function(i){return ROLE[i.role]}),cnt={};tg.forEach(function(i){cnt[i.role]=(cnt[i.role]||0)+1});
+ var ks=Object.keys(ROLE).sort(function(a,b){return (cnt[b]||0)-(cnt[a]||0)}),out=[];
+ var c0=cnt[ks[0]]||0,c1=cnt[ks[1]]||0;if(tg.length>=3)out.push(c0>=2&&c0>c1?RQ[ks[0]]:"התפקידים בארון שלך מגוונים, ואין אחד שבולט מעל כולם. איזה תפקיד היית רוצה שיהיה לבגדים שלך יותר בתקופה הקרובה, ואיזה פחות?");
+ if(tg.length>=5){var m=["hug","stage","armor"].filter(function(r){return !cnt[r]})[0];if(m)out.push(RMISS[m])}
+ return {tg:tg,cnt:cnt,ks:ks,q:out}}
+function mapCard(){if(!S.items.length)return "";var m=mapQ(),n=m.tg.length,h='<div class="card"><h2>🗺️ מפת הארון הרגשית</h2>';
+ if(!n)h+='<p class="mute">לכל בגד יש תפקיד בחיים שלך: יש בגדים שמגינים, יש שמחבקים, יש שעוזרים להיעלם ויש שעוזרים לבלוט. כשתתני תפקיד לכמה בגדים, תופיע כאן התמונה של הארון שלך.</p>';
+ else{h+='<p class="mute">'+n+' מתוך '+S.items.length+' בגדים קיבלו תפקיד.</p>'+m.ks.map(function(r){var c=m.cnt[r]||0,p=Math.round(c*100/n);return '<div class="bar" title="'+ROLE[r].d+'"><span>'+ROLE[r].e+' '+ROLE[r].n+'</span><u><i style="width:'+p+'%"></i></u><b>'+p+'%</b></div>'}).join("");
+  if(m.q.length){var qt=m.q.join(" ");h+='<div class="quote">'+m.q.map(function(x){return '<p>'+x+'</p>'}).join("")+'</div><textarea id="rf" style="margin-top:10px" placeholder="כתבי כאן, רק בשבילך (לא חובה)"></textarea><button class="btn ghost" onclick="saveRf()">שמירה ביומן התשובות</button>'}
+  else h+='<p class="mute">כשיהיו לפחות 3 בגדים עם תפקיד, תופיע כאן שאלה להתבוננות.</p>'}
+ if(m.cnt.someday)h+='<p class="mute" style="margin-top:10px">⏳ יש לך '+m.cnt.someday+' בגדי “פעם / מתישהו”. אם תרצי, יש מסלול עדין שמלווה אותך בהתבוננות עליהם, בלי חובה להחליט. <button class="x" style="font-size:14px;color:var(--accent);margin:0" onclick="byStart()">לפתוח את המסלול</button></p>';
+ var un=S.items.filter(function(i){return !ROLE[i.role]&&RSK.indexOf(i.id)<0});
+ if(un.length){var it=un[0];h+='<div class="quote" style="margin-top:12px"><p><b>עוד '+un.length+' בגדים בלי תפקיד.</b></p><div class="piece" style="border:0">'+sw(it)+'<div>מה <b>'+esc(it.name)+'</b> עושה בשבילך?</div></div><div class="sws">'+Object.keys(ROLE).map(function(r){return rq(it.id,r,"")}).join("")+'</div><button class="btn ghost" style="font-size:13px;padding:6px 12px" onclick="RSK.push('+it.id+');render()">לא עכשיו</button></div>'}
+ return h+'</div>'}
+function saveRf(){var v=$("rf").value.trim();if(!v)return;S.ans.push({d:today(),p:"map",q:mapQ().q.join(" "),a:v,item:""});sv();CM="נשמר ✓ אפשר לקרוא את התשובות בלשונית “המסע”.";render();CM=""}
+var S={items:[],bye:[],lvl:1,log:[],ans:[],wish:[],insp:[],shop:[],ch:null,msg:""},T="today",P=null,FP=0,EM="none";
 var R={};
 function $(i){return document.getElementById(i)}
 function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
@@ -223,14 +257,57 @@ R.light=function(){
  return '<div class="card"><h2>🌸 הלוק היומי שלי</h2><p class="mute">בחרי הזדמנות, ואם בא לך, גם איך את רוצה להרגיש.</p><div class="sws" id="ocs"></div><details'+(EM!="none"?' open':'')+'><summary>מה בא לי להרגיש היום? (לא חובה)</summary><div class="emos" id="emos" style="margin-top:8px"></div></details><button class="btn" style="width:100%;margin-top:8px" onclick="gen()">הרכיבי לי לוק</button><div id="out"></div></div>'+
  '<div class="card"><h2>רוצה להעמיק?</h2><p class="mute">מסע שאלות קצר, צעד קטן כל יום ומעקב אחרי איך את מרגישה בבגדים שלך. אפשר לחזור הנה בכל רגע.</p><button class="btn ghost" onclick="setMode(\'deep\')">להתחיל את המסע</button></div>'};
 function setMode(m){S.mode=m;T="today";S.msg="";sv();render()}
+var BYQ=["ספרי על הבגד הזה. מתי הוא הגיע אלייך, ומה קרה בחיים שלך באותה תקופה?",
+"מה הבגד הזה מייצג בשבילך היום? תקופה, גרסה של עצמך, אדם, תקווה?",
+"מה הוא נותן לך כשהוא נמצא בארון?",
+"ומה הוא עולה לך? מה את מרגישה כשאת פוגשת אותו?",
+"אם הבגד היה יכול לדבר אלייך, מה הוא היה אומר?"];
+var BYD={back:{e:"🌱",n:"להחזיר אותו לחיים",d:"לנסות ללבוש אותו שוב, בקצב שלך."},keep:{e:"📷",n:"לשמור אותו כמזכרת",d:"הוא נשאר, בתפקיד חדש: זיכרון ולא הבטחה."},thank:{e:"🤍",n:"להיפרד ממנו בתודה",d:"לסיים את התפקיד שלו בחיים שלך."},wait:{e:"🌫️",n:"עוד לא יודעת",d:"גם זו תשובה. אפשר לחזור לכאן מתי שתרצי."}};
+var BYW=["למסור למישהי שתשמח בו","לתרומה","למחזור טקסטיל","עוד לא יודעת"];
+function byStart(){P={id:"bye",s:"intro",i:0};T="path";render();window.scrollTo(0,0)}
+function byGo(st){P.s=st;render();window.scrollTo(0,0)}
+function byNote(q,a){if(a)S.ans.push({d:today(),p:"bye",q:q,a:a,item:P.item||""});sv()}
+function bySave(){var v=$("an").value.trim();byNote(BYQ[P.i],v);P.i++;if(P.i>=BYQ.length)P.s="dec";render()}
+function byPick(){var it=byId($("pi").value);if(!it)return;P.iid=it.id;P.item=it.name;P.s="q";P.i=0;render()}
+function byEnd(m){P.s="done";P.msg=m;render();window.scrollTo(0,0)}
+function byBack(){var it=byId(P.iid);if(!it)return;it.role="";if(!it.dared)it.dare=true;S.wish.push({id:Date.now(),t:"ללבוש שוב את "+it.name,it:it.id});byNote("ההחלטה שלי",BYD.back.n);
+ byEnd("🌱 החלטת להחזיר לחיים את "+esc(it.name)+". הבגד נוסף לרשימת האומץ בלשונית “אומץ”, ומסומן בארון ב-🔥. אין לוח זמנים: אפשר להתחיל מללבוש אותו בבית, רק בשבילך.")}
+function byKeep(){var it=byId(P.iid);if(!it)return;var v=$("bk").value.trim();it.role="memory";if(v&&!it.story)it.story=v;byNote("ההחלטה שלי",BYD.keep.n+(v?": "+v:""));sv();
+ byEnd("📷 החלטת לשמור את "+esc(it.name)+" כמזכרת. התפקיד של הבגד בארון השתנה ל“זיכרון”.")}
+function byThank(){var it=byId(P.iid);if(!it)return;var v=$("bt").value.trim(),w=$("bw").value;
+ S.items=S.items.filter(function(x){return x.id!=it.id});S.bye.push({it:it,d:today(),t:v,w:w});byNote("ההחלטה שלי",BYD.thank.n+(v?". "+v:""));
+ byEnd("🤍 נפרדת מ"+esc(it.name)+" בתודה."+(v?"<br><i>“"+esc(v)+"”</i>":"")+"<br>הבגד שמור ב“מגירת הפרידות” למטה בלשונית הזאת, ואפשר להחזיר אותו לארון בכל רגע. אין צורך להוציא אותו מהבית היום. אפשר לעשות את זה כשתהיי מוכנה.")}
+function unBye(i){var b=S.bye[i];if(!b)return;S.items.push(b.it);S.bye.splice(i,1);sv();render()}
+var BYSAFE='<p class="mute">אם עולים רגשות קשים סביב הגוף, האוכל או התקופה שהבגד מזכיר, מותר לעצור. אפשר לדבר עם ער״ן בטלפון 1201, או עם איש או אשת מקצוע.</p>';
+R.bye=function(){var it=P.iid?byId(P.iid):null,h='<div class="card"><div class="mute">⏳ בגדי פעם ומתישהו</div>',stop='<button class="btn ghost" onclick="tab(\'path\')">לעצור כאן</button>';
+ var pc=it?'<div class="piece">'+sw(it)+'<div><b>'+esc(it.name)+'</b>'+(it.story?'<div class="mute"><i>♡ '+esc(it.story)+'</i></div>':'')+'</div></div>':'';
+ if(P.s=="intro")return h+'<h2>מסלול עדין לבגדים שמחכים</h2><p>יש בגדים שאנחנו שומרות בשביל גוף שהיה, גוף שאולי יהיה, או חיים שכבר השתנו. הם יכולים לחכות בארון שנים, ולהזכיר לנו משהו בכל פעם שפותחים אותו.</p><p>המסלול הזה <b>לא מבקש ממך להיפרד מכלום</b>. הוא מזמין להקשיב לבגד אחד, ובסוף לבחור מה מתאים לך עכשיו: להחזיר אותו לחיים, לשמור אותו כמזכרת, להיפרד ממנו בתודה, או לא להחליט בכלל.</p><p class="mute">אפשר לדלג על כל שאלה ולעצור בכל רגע. מה שכתבת נשמר.</p><div class="quote"><p>אם הבגד קשור לגוף שהשתנה: הגוף שלך לא צריך להשתנות בשביל בגד.</p></div>'+BYSAFE+'<div class="row"><button class="btn" onclick="byGo(\'pick\')">אני רוצה להתחיל</button><button class="btn ghost" onclick="tab(\'path\')">לא עכשיו</button></div></div>';
+ if(P.s=="pick"){if(!S.items.length)return h+'<p>הארון עדיין ריק. אפשר להוסיף בגדים בלשונית “הארון”.</p>'+stop+'</div>';
+  var l=S.items.filter(function(i){return i.role=="someday"}).concat(S.items.filter(function(i){return i.role!="someday"}));
+  return h+'<p class="q">על איזה בגד נרצה להתבונן?</p>'+(l[0].role=="someday"?'<p class="mute">בגדים שסימנת כ“פעם / מתישהו” מופיעים ראשונים.</p>':'')+'<select id="pi">'+l.map(function(i){return '<option value="'+i.id+'">'+(i.role=="someday"?'⏳ ':'')+esc(i.name)+'</option>'}).join("")+'</select><div class="row"><button class="btn" onclick="byPick()">זה הבגד</button>'+stop+'</div></div>'}
+ if(P.s=="done")return h+'<p class="q">'+P.msg+'</p><button class="btn ghost" onclick="tab(\'path\')">חזרה</button></div>';
+ if(!it)return h+'<p>הבגד הזה כבר לא נמצא בארון.</p>'+stop+'</div>';
+ if(P.s=="q")return h+pc+'<div class="mute">שאלה '+(P.i+1)+' מתוך '+BYQ.length+'</div><p class="q">'+BYQ[P.i]+'</p><textarea id="an" placeholder="כתבי כאן, רק בשבילך"></textarea><div class="row"><button class="btn" onclick="bySave()">שמירה והבאה</button><button class="btn ghost" onclick="P.i++;if(P.i>=BYQ.length)P.s=\'dec\';render()">דלגי</button></div>'+stop+'</div>';
+ if(P.s=="dec")return h+pc+'<p class="q">אחרי כל מה שעלה, מה מתאים לך עכשיו?</p><p class="mute">אין תשובה נכונה, ואפשר לשנות את הבחירה בהמשך.</p>'+Object.keys(BYD).map(function(k){var o=BYD[k];return '<button class="emo" style="width:100%;text-align:start;padding:12px;margin-bottom:8px" onclick="byGo(\''+k+'\')"><b style="display:inline;font-size:20px">'+o.e+'</b> <b style="display:inline;font-size:inherit">'+o.n+'</b><div class="mute">'+o.d+'</div></button>'}).join("")+'</div>';
+ var other='<button class="btn ghost" onclick="byGo(\'dec\')">בחירה אחרת</button>';
+ if(P.s=="back")return h+pc+'<h2>🌱 להחזיר אותו לחיים</h2><p>אין צורך לקפוץ ישר ליציאה מהבית. צעד ראשון יכול להיות ללבוש אותו בבית לשעה, או לשלב אותו עם בגדים שאת מרגישה בהם טוב.</p><p class="mute">אם הוא לא נוח לך היום, זו לא אשמתך ולא אשמת הגוף שלך. אפשר להתאים אותו אצל תופרת, ללבוש רק חלק ממנו בשכבה, או לבחור מסלול אחר.</p><div class="row"><button class="btn" onclick="byBack()">להוסיף לרשימת האומץ</button>'+other+'</div></div>';
+ if(P.s=="keep")return h+pc+'<h2>📷 לשמור אותו כמזכרת</h2><p>בגד יכול להישאר בלי לחכות שילבשו אותו. אפשר לשמור אותו במקום אחר מהארון היומיומי, כדי שלא יפגוש אותך כל בוקר כמו הבטחה שלא קוימה.</p><input id="bk" placeholder="מה הזיכרון שהוא שומר? (לא חובה)"><div class="row"><button class="btn" onclick="byKeep()">לשמור כמזכרת</button>'+other+'</div></div>';
+ if(P.s=="thank")return h+pc+'<h2>🤍 פרידה בתודה</h2><p>לפני שנפרדים, אפשר להחזיק את הבגד רגע ביד או להסתכל עליו, ולהודות לו על מה שנתן לך.</p><textarea id="bt" placeholder="תודה שליווית אותי ב..."></textarea><p class="mute">לאן הוא ימשיך? (לא חובה)</p><select id="bw">'+BYW.map(function(w){return '<option>'+w+'</option>'}).join("")+'</select><p class="mute">אין צורך למהר. הבגד יעבור ל“מגירת הפרידות”, ואפשר להחזיר אותו לארון בכל רגע.</p><div class="row"><button class="btn" onclick="byThank()">להיפרד בתודה</button><button class="btn ghost" onclick="byGo(\'wait\')">אני עוד לא מוכנה</button></div></div>';
+ if(P.s=="wait"){return h+pc+'<h2>🌫️ עוד לא יודעת</h2><p>זה בסדר גמור. לא כל החלטה צריכה להתקבל היום, ולפעמים עצם ההתבוננות היא הצעד.</p><p class="mute">הבגד יחכה בארון, והתשובות שכתבת שמורות ב“התשובות שלי”. אפשר לחזור למסלול מתי שתרצי.</p><button class="btn ghost" onclick="byNote(\'ההחלטה שלי\',\'עוד לא יודעת\');tab(\'path\')">חזרה</button></div>'}
+ return h+stop+'</div>'};
 R.path=function(){
+ if(P&&P.id=="bye")return R.bye();
  if(!P){var h='';PATHS.forEach(function(p){h+='<div class="card"><h2>'+p.e+' '+p.t+'</h2><p class="mute">'+p.d+'</p><button class="btn" onclick="P={id:\''+p.id+'\',i:0,item:\'\'};render()">להתחיל</button></div>'});
+  var nsd=S.items.filter(function(i){return i.role=="someday"}).length;
+  h+='<div class="card"><h2>⏳ בגדי פעם ומתישהו</h2><p class="mute">מסלול עדין לבגדים ששמורים לגוף או לחיים אחרים. מקשיבים לבגד אחד, ובסוף בוחרים: להחזיר, לשמור או להיפרד בתודה. אפשר גם לא להחליט.'+(nsd?' יש לך '+nsd+' בגדים שסימנת ככאלה.':'')+'</p><button class="btn" onclick="byStart()">לפתוח את המסלול</button></div>';
   if(S.ans.length)h+='<details class="card"><summary>התשובות שלי ('+S.ans.length+')</summary>'+S.ans.slice(-8).reverse().map(function(a){return '<p><span class="mute">'+esc(a.q)+(a.item?' ('+esc(a.item)+')':'')+'</span><br>'+esc(a.a)+'</p>'}).join("")+'</details>';
+  if(S.bye.length)h+='<details class="card"><summary>🤍 מגירת הפרידות ('+S.bye.length+')</summary><p class="mute">בגדים שנפרדת מהם בתודה. אפשר להחזיר כל אחד מהם לארון.</p>'+S.bye.map(function(b,i){return '<div class="piece" style="align-items:flex-start">'+sw(b.it)+'<div style="flex:1">'+esc(b.it.name)+'<div class="mute">'+b.d+(b.w&&b.w!="עוד לא יודעת"?' · '+esc(b.w):'')+'</div>'+(b.t?'<div class="mute"><i>“'+esc(b.t)+'”</i></div>':'')+'<div><button class="x" style="font-size:13px;color:var(--accent);margin:0" onclick="unBye('+i+')">החזרה לארון</button></div></div></div>'}).join("")+'</details>';
   return h}
  var p=PATHS.filter(function(x){return x.id==P.id})[0],h='<div class="card"><div class="mute">'+p.t+'</div>';
  if(p.need&&!P.item){if(!S.items.length)return h+'<p>כדי להתחיל צריך פריט בארון. אפשר להוסיף בלשונית “הארון”.</p><button class="btn ghost" onclick="tab(\'path\')">חזרה</button></div>';
   return h+'<p class="q">איזה פריט נבדוק?</p><select id="pi">'+S.items.map(function(i){return '<option value="'+i.id+'">'+esc(i.name)+'</option>'}).join("")+'</select><button class="btn" onclick="var it=byId($(\'pi\').value);if(it){P.item=it.name;P.iid=it.id}render()">מתחילות</button></div>'}
  if(P.i>=p.q.length){h+='<p class="q">סיימת 🌸</p><p>אין תשובות נכונות, רק מה שגילית.</p>';
+  var pit=P.iid?byId(P.iid):null;if(p.id=="feel"&&pit)h+='<p><b>ואחרי כל השאלות, מה התפקיד של '+esc(pit.name)+' בשבילך?</b></p><div class="sws">'+Object.keys(ROLE).map(function(r){return rq(pit.id,r,pit.role)}).join("")+'</div>'+(ROLE[pit.role]?'<p class="mute">'+ROLE[pit.role].e+' '+ROLE[pit.role].n+': '+ROLE[pit.role].d+'. אפשר לראות את כל הארון ב“מפת הארון” בלשונית “הארון”.</p>':'');
   if(p.id=="dare")h+='<p><b>מה היית רוצה ללבוש ולא מעזה?</b></p><input id="wf" placeholder="למשל: שמלה אדומה"><button class="btn" onclick="addWish()">הוספה לרשימת האומץ</button> ';
   return h+'<button class="btn ghost" onclick="tab(\'path\')">חזרה</button></div>'}
  h+='<div class="mute">שאלה '+(P.i+1)+' מתוך '+p.q.length+(P.item?' · '+esc(P.item):'')+'</div><p class="q">'+p.q[P.i]+'</p><textarea id="an" placeholder="כתבי כאן, רק בשבילך"></textarea><div class="row"><button class="btn" onclick="saveA()">שמירה והבאה</button><button class="btn ghost" onclick="P.i++;render()">דלגי</button></div></div>';
@@ -264,19 +341,20 @@ R.dare=function(){
  if(S.log.length)h+='<details class="card"><summary>היומן שלי</summary>'+S.log.slice(-6).reverse().map(function(x){return '<p>'+FE[x.f-1]+' <span class="mute">'+x.d+'</span><br>'+esc(x.t)+(x.item?' <b>'+esc(x.item)+'</b>':'')+(x.note?'<br><i>'+esc(x.note)+'</i>':'')+'</p>'}).join("")+'</details>';
  return h};
 var EI=null,EP=null;
-function edI(id){EI=id;EP=null;var i0=byId(id);XE=i0&&i0.xc?i0.xc.slice():[];render();window.scrollTo(0,0)}
+function edI(id){EI=id;EP=null;var i0=byId(id);XE=i0&&i0.xc?i0.xc.slice():[];ER=i0&&ROLE[i0.role]?i0.role:"";render();window.scrollTo(0,0)}
 function editCard(){var it=EI?byId(EI):null;if(!it)return "";
  var src=EP?EP.img:(it.img?gT(it.id):"");
  return '<div class="card" style="border-color:var(--accent)"><h2>✏️ עריכת פריט</h2>'+(src?'<img class="ph" style="max-height:200px" src="'+src+'">':'')+
  '<input id="en" value="'+qa(it.name)+'" placeholder="שם הפריט"><div class="row"><select id="ec">'+Object.keys(CATS).map(function(k){return '<option value="'+k+'"'+(k==it.cat?' selected':'')+'>'+CATS[k]+'</option>'}).join("")+'</select><select id="el">'+Object.keys(C).map(function(k){return '<option'+(k==it.col?' selected':'')+'>'+k+'</option>'}).join("")+'</select></div>'+
  '<p class="mute">עוד צבעים בפריט (עד 2, לא חובה):</p><div class="sws" id="xe">'+xch(XE,"Y")+'</div><input id="es" value="'+qa(it.story||"")+'" placeholder="הסיפור של הבגד (לא חובה)">'+
+ '<div'+(S.mode=="light"?' style="display:none"':'')+'><p class="mute" style="margin:0 0 4px"><b>התפקיד הרגשי של הבגד</b></p><div class="sws" id="re">'+rch(ER,"E")+'</div></div>'+
  '<div class="row"><label class="btn ghost" style="text-align:center">📷 צילום<input type="file" accept="image/*" capture="environment" style="display:none" onchange="onEditImg(this.files[0])"></label><label class="btn ghost" style="text-align:center">🖼️ מהגלריה<input type="file" accept="image/*" style="display:none" onchange="onEditImg(this.files[0])"></label></div>'+
  (src?'<button class="btn ghost" style="width:100%;margin-bottom:8px" onclick="rmImg()">הסרת התמונה</button>':'')+
  '<label class="mute"'+(S.mode=="light"?' style="display:none"':'')+'><input type="checkbox" id="ed" style="width:auto;margin-inline-end:6px"'+(it.dare?' checked':'')+'>עוד לא מעזה ללבוש</label><br><br>'+
  '<div class="row"><button class="btn" onclick="saveE()">שמירה</button><button class="btn ghost" onclick="EI=null;EP=null;render()">ביטול</button></div></div>'}
 function onEditImg(f){if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
  var nm=$("en").value,ct=$("ec").value,cl=$("el").value,dr=$("ed").checked,st=$("es").value;EP={img:c.toDataURL("image/jpeg",.7)};render();$("en").value=nm;$("ec").value=ct;$("el").value=cl;$("ed").checked=dr;$("es").value=st};im.src=r.result};r.readAsDataURL(f)}
-function applyE(it){it.name=$("en").value.trim()||it.name;it.cat=$("ec").value;it.col=$("el").value;it.xc=XE.filter(function(c){return c!=it.col}).slice(0,2);it.story=$("es").value.trim();it.dare=$("ed").checked;if(it.dare)it.dared=false}
+function applyE(it){it.name=$("en").value.trim()||it.name;it.cat=$("ec").value;it.col=$("el").value;it.xc=XE.filter(function(c){return c!=it.col}).slice(0,2);it.story=$("es").value.trim();it.role=ER;it.dare=$("ed").checked;if(it.dare)it.dared=false}
 function saveE(){var it=byId(EI);if(!it)return;applyE(it);
  if(EP){try{localStorage.setItem("lookitem"+it.id,EP.img);it.img=1}catch(e){CM="התמונה לא נשמרה, אין מספיק מקום בדפדפן."}}
  EI=null;EP=null;sv();render();CM=""}
@@ -284,21 +362,23 @@ function rmImg(){var it=byId(EI);if(it){applyE(it);try{localStorage.removeItem("
 R.closet=function(){
  var h=editCard()+'<div class="card"><h2>להוסיף פריט</h2><input id="nm" placeholder="למשל: חולצת פשתן"><div class="row"><select id="cat">'+Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+CATS[k]+'</option>'}).join("")+'</select><select id="col">'+Object.keys(C).map(function(k){return '<option>'+k+'</option>'}).join("")+'</select></div>'+
  '<p class="mute">עוד צבעים בפריט (עד 2, לא חובה):</p><div class="sws" id="xc">'+xch(XC,"X")+'</div><input id="sty" placeholder="הסיפור של הבגד (לא חובה): מי נתן לי אותו? איזה זיכרון הוא נושא?">'+
+ '<div'+(S.mode=="light"?' style="display:none"':'')+'><p class="mute" style="margin:0 0 4px"><b>התפקיד הרגשי של הבגד</b></p><div class="sws" id="rn">'+rch(NR,"N")+'</div></div>'+
  '<div class="row"><label class="btn ghost" style="text-align:center">📷 צילום<input type="file" accept="image/*" capture="environment" style="display:none" onchange="onItemImg(this.files[0])"></label><label class="btn ghost" style="text-align:center">🖼️ מהגלריה<input type="file" accept="image/*" style="display:none" onchange="onItemImg(this.files[0])"></label></div>'+
  (ITP?'<div class="piece"><img class="th" style="width:64px;height:64px" src="'+ITP.img+'"><span class="mute">התמונה תישמר עם הפריט. הצבע זוהה אוטומטית, אפשר לשנות אותו. את סוג הפריט (חולצה, נעליים וכו׳) צריך לבחור בעצמך.</span></div>':'')+(CM?'<p class="mute">'+CM+'</p>':'')+
- '<label class="mute"'+(S.mode=="light"?' style="display:none"':'')+'><input type="checkbox" id="dr" style="width:auto;margin-inline-end:6px">יש לי אותו אבל עוד לא מעזה ללבוש</label><br><br><button class="btn" style="width:100%" onclick="add()">הוספה לארון</button><p class="mute">'+(S.items.length?'יש לך '+S.items.length+' פריטים.':'הארון ריק. אפשר להתחיל מכמה פריטים אהובים.')+'</p><button class="btn ghost" onclick="demo()">טעינת דוגמאות</button></div>';
+ '<label class="mute"'+(S.mode=="light"?' style="display:none"':'')+'><input type="checkbox" id="dr" style="width:auto;margin-inline-end:6px">יש לי אותו אבל עוד לא מעזה ללבוש</label><br><br><button class="btn" style="width:100%" onclick="add()">הוספה לארון</button><p class="mute">'+(S.items.length?'יש לך '+S.items.length+' פריטים.':'הארון ריק. אפשר להתחיל מכמה פריטים אהובים.')+'</p><button class="btn ghost" onclick="demo()">טעינת דוגמאות</button></div>'+(S.mode=="light"?'':mapCard());
  Object.keys(CATS).forEach(function(c){var l=S.items.filter(function(i){return i.cat==c});if(!l.length)return;
-  h+='<div class="card"><h2>'+CATS[c]+'</h2><div class="grid">'+l.map(function(i){return '<div class="item">'+sw(i)+'<span>'+esc(i.name)+(i.dare?' 🔥':i.dared?' ✨':'')+'<small>'+cn(i)+'</small>'+(i.story?'<small style="font-style:italic;margin-top:2px">♡ '+esc(i.story)+'</small>':'')+'</span><span style="margin-inline-start:auto;display:flex"><button aria-label="עריכה" onclick="edI('+i.id+')">✏️</button><button aria-label="מחיקה" onclick="del('+i.id+')">×</button></span></div>'}).join("")+'</div></div>'});
+  h+='<div class="card"><h2>'+CATS[c]+'</h2><div class="grid">'+l.map(function(i){return '<div class="item">'+sw(i)+'<span>'+esc(i.name)+(i.dare?' 🔥':i.dared?' ✨':'')+'<small>'+cn(i)+(S.mode=='light'?'':rTag(i))+'</small>'+(i.story?'<small style="font-style:italic;margin-top:2px">♡ '+esc(i.story)+'</small>':'')+'</span><span style="margin-inline-start:auto;display:flex"><button aria-label="עריכה" onclick="edI('+i.id+')">✏️</button><button aria-label="מחיקה" onclick="del('+i.id+')">×</button></span></div>'}).join("")+'</div></div>'});
  return h+(S.mode=="light"?'':'<p class="mute">🔥 עוד לא העזתי · ✨ כבר העזתי</p>')};
 var ITP=null,CM="";
 function onItemImg(f){if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
  var cl=topCols(c,1),nm=$("nm").value,ct=$("cat").value,dr=$("dr").checked,st=$("sty").value;ITP={img:c.toDataURL("image/jpeg",.7)};render();$("nm").value=nm;$("cat").value=ct;$("dr").checked=dr;$("sty").value=st;if(cl[0]){$("col").value=cl[0];XC=cl.slice(1,3);$("xc").innerHTML=xch(XC,"X")}};im.onerror=function(){CM="לא הצלחתי לקרוא את התמונה. נסי קובץ אחר.";render();CM=""};im.src=r.result};r.readAsDataURL(f)}
-function add(){var n=$("nm").value.trim();if(!n&&!ITP)return;if(!n)n=CATS[$("cat").value].split(" /")[0]+" · "+$("col").value;var it={id:Date.now()+Math.random(),name:n,cat:$("cat").value,col:$("col").value,dare:$("dr").checked,xc:XC.filter(function(c){return c!=$("col").value}).slice(0,2),story:$("sty").value.trim()};
+function add(){var n=$("nm").value.trim();if(!n&&!ITP)return;if(!n)n=CATS[$("cat").value].split(" /")[0]+" · "+$("col").value;var it={id:Date.now()+Math.random(),name:n,cat:$("cat").value,col:$("col").value,dare:$("dr").checked,xc:XC.filter(function(c){return c!=$("col").value}).slice(0,2),story:$("sty").value.trim(),role:NR};
  if(ITP){try{localStorage.setItem("lookitem"+it.id,ITP.img);it.img=1}catch(e){CM="הפריט נשמר בלי התמונה, כי אין מספיק מקום בדפדפן."}}
- ITP=null;XC=[];S.items.push(it);sv();render();CM=""}
+ ITP=null;XC=[];NR="";S.items.push(it);sv();render();CM=""}
 function del(id){S.items=S.items.filter(function(i){return i.id!=id});try{localStorage.removeItem("lookitem"+id)}catch(e){}sv();render()}
-function demo(){[["חולצת פשתן","top","לבן"],["טופ בגוון ורוד","top","ורוד"],["ג׳ינס ישר","pants","ג׳ינס"],["חצאית מידי","skirt","ירוק"],["שמלה אדומה","dress","אדום",1],["ז׳קט בלייזר","jacket","שחור"],["סניקרס לבנות","shoes","לבן"],["צעיף כתום","acc","כתום"],["עגילים גדולים","acc","צהוב",1]].forEach(function(x){S.items.push({id:Date.now()+Math.random(),name:x[0],cat:x[1],col:x[2],dare:!!x[3]})});sv();render()}
+function demo(){[["חולצת פשתן","top","לבן",0,"hug"],["טופ בגוון ורוד","top","ורוד"],["ג׳ינס ישר","pants","ג׳ינס",0,"hide"],["חצאית מידי","skirt","ירוק",0,"memory"],["שמלה אדומה","dress","אדום",1,"stage"],["ז׳קט בלייזר","jacket","שחור",0,"armor"],["סניקרס לבנות","shoes","לבן"],["צעיף כתום","acc","כתום"],["עגילים גדולים","acc","צהוב",1]].forEach(function(x){S.items.push({id:Date.now()+Math.random(),name:x[0],cat:x[1],col:x[2],dare:!!x[3],role:x[4]||""})});sv();render()}
 ld();mig();if(!S.mode)S.mode=(S.log.length||S.ans.length)?"deep":"light";render();
+if("serviceWorker" in navigator&&location.protocol=="https:")try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
 </script>
 </body>
 </html>
