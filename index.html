@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סטיילינג מהלב</title>
-<meta name="claude:search" content="סטיילינג מהלב: אפליקציית סטיילינג תרפי בעברית לנשים. מוסיפים בגדים מהארון, עונים על שאלות מנחות על הקשר בין בגד לרגש, מקבלים כל יום צעד קטן לפתיחות לחוויה (צבע חדש, אקססורי, פריט שלא מעזים ללבוש) ועוקבים אחרי ההתקדמות. מסלול עדין לבגדים ששמורים לגוף או לחיים אחרים מלווה החלטה אם להחזיר, לשמור או להיפרד בתודה. לכל בגד אפשר לתת תפקיד רגשי (שריון, חיבוק, מסתור, במה) ולראות מפה רגשית של הארון. נראית כמו יומן אישי רך וצבעוני.">
+<meta name="claude:search" content="סטיילינג מהלב: אפליקציית סטיילינג תרפי בעברית לנשים. מוסיפים בגדים מהארון, עונים על שאלות מנחות על הקשר בין בגד לרגש, מקבלים כל יום צעד קטן לפתיחות לחוויה (צבע חדש, אקססורי, פריט שלא מעזים ללבוש) ועוקבים אחרי ההתקדמות. מסלול עדין לבגדים ששוקלים לשחרר מלווה החלטה אם להחזיר, לשמור או להיפרד בתודה. לכל בגד אפשר לתת תפקיד רגשי (שריון, חיבוק, מסתור, במה) ולראות מפה רגשית של הארון. נראית כמו יומן אישי רך וצבעוני.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#b4506f">
 <link rel="icon" href="icon-192.png">
@@ -279,7 +279,7 @@ function byThank(){var it=byId(P.iid);if(!it)return;var v=$("bt").value.trim(),w
  byEnd("🤍 נפרדת מ"+esc(it.name)+" בתודה."+(v?"<br><i>“"+esc(v)+"”</i>":"")+"<br>הבגד שמור ב“מגירת הפרידות” למטה בלשונית הזאת, ואפשר להחזיר אותו לארון בכל רגע. אין צורך להוציא אותו מהבית היום. אפשר לעשות את זה כשתהיי מוכנה.")}
 function unBye(i){var b=S.bye[i];if(!b)return;S.items.push(b.it);S.bye.splice(i,1);sv();render()}
 var BYSAFE='<p class="mute">אם עולים רגשות קשים סביב הגוף, האוכל או התקופה שהבגד מזכיר, מותר לעצור. אפשר לדבר עם ער״ן בטלפון 1201, או עם איש או אשת מקצוע.</p>';
-R.bye=function(){var it=P.iid?byId(P.iid):null,h='<div class="card"><div class="mute">⏳ בגדי פעם ומתישהו</div>',stop='<button class="btn ghost" onclick="tab(\'path\')">לעצור כאן</button>';
+R.bye=function(){var it=P.iid?byId(P.iid):null,h='<div class="card"><div class="mute">⏳ בגדים ששוקלת לשחרר</div>',stop='<button class="btn ghost" onclick="tab(\'path\')">לעצור כאן</button>';
  var pc=it?'<div class="piece">'+sw(it)+'<div><b>'+esc(it.name)+'</b>'+(it.story?'<div class="mute"><i>♡ '+esc(it.story)+'</i></div>':'')+'</div></div>':'';
  if(P.s=="intro")return h+'<h2>מסלול עדין לבגדים שמחכים</h2><p>יש בגדים שאנחנו שומרות בשביל גוף שהיה, גוף שאולי יהיה, או חיים שכבר השתנו. הם יכולים לחכות בארון שנים, ולהזכיר לנו משהו בכל פעם שפותחים אותו.</p><p>המסלול הזה <b>לא מבקש ממך להיפרד מכלום</b>. הוא מזמין להקשיב לבגד אחד, ובסוף לבחור מה מתאים לך עכשיו: להחזיר אותו לחיים, לשמור אותו כמזכרת, להיפרד ממנו בתודה, או לא להחליט בכלל.</p><p class="mute">אפשר לדלג על כל שאלה ולעצור בכל רגע. מה שכתבת נשמר.</p><div class="quote"><p>אם הבגד קשור לגוף שהשתנה: הגוף שלך לא צריך להשתנות בשביל בגד.</p></div>'+BYSAFE+'<div class="row"><button class="btn" onclick="byGo(\'pick\')">אני רוצה להתחיל</button><button class="btn ghost" onclick="tab(\'path\')">לא עכשיו</button></div></div>';
  if(P.s=="pick"){if(!S.items.length)return h+'<p>הארון עדיין ריק. אפשר להוסיף בגדים בלשונית “הארון”.</p>'+stop+'</div>';
@@ -299,7 +299,7 @@ R.path=function(){
  if(P&&P.id=="bye")return R.bye();
  if(!P){var h='';PATHS.forEach(function(p){h+='<div class="card"><h2>'+p.e+' '+p.t+'</h2><p class="mute">'+p.d+'</p><button class="btn" onclick="P={id:\''+p.id+'\',i:0,item:\'\'};render()">להתחיל</button></div>'});
   var nsd=S.items.filter(function(i){return i.role=="someday"}).length;
-  h+='<div class="card"><h2>⏳ בגדי פעם ומתישהו</h2><p class="mute">מסלול עדין לבגדים ששמורים לגוף או לחיים אחרים. מקשיבים לבגד אחד, ובסוף בוחרים: להחזיר, לשמור או להיפרד בתודה. אפשר גם לא להחליט.'+(nsd?' יש לך '+nsd+' בגדים שסימנת ככאלה.':'')+'</p><button class="btn" onclick="byStart()">לפתוח את המסלול</button></div>';
+  h+='<div class="card"><h2>⏳ בגדים ששוקלת לשחרר</h2><p class="mute">מסלול עדין לבגדים ששמורים לגוף או לחיים אחרים. מקשיבים לבגד אחד, ובסוף בוחרים: להחזיר, לשמור או להיפרד בתודה. אפשר גם לא להחליט.'+(nsd?' יש לך '+nsd+' בגדים שסימנת ככאלה.':'')+'</p><button class="btn" onclick="byStart()">לפתוח את המסלול</button></div>';
   if(S.ans.length)h+='<details class="card"><summary>התשובות שלי ('+S.ans.length+')</summary>'+S.ans.slice(-8).reverse().map(function(a){return '<p><span class="mute">'+esc(a.q)+(a.item?' ('+esc(a.item)+')':'')+'</span><br>'+esc(a.a)+'</p>'}).join("")+'</details>';
   if(S.bye.length)h+='<details class="card"><summary>🤍 מגירת הפרידות ('+S.bye.length+')</summary><p class="mute">בגדים שנפרדת מהם בתודה. אפשר להחזיר כל אחד מהם לארון.</p>'+S.bye.map(function(b,i){return '<div class="piece" style="align-items:flex-start">'+sw(b.it)+'<div style="flex:1">'+esc(b.it.name)+'<div class="mute">'+b.d+(b.w&&b.w!="עוד לא יודעת"?' · '+esc(b.w):'')+'</div>'+(b.t?'<div class="mute"><i>“'+esc(b.t)+'”</i></div>':'')+'<div><button class="x" style="font-size:13px;color:var(--accent);margin:0" onclick="unBye('+i+')">החזרה לארון</button></div></div></div>'}).join("")+'</details>';
   return h}
