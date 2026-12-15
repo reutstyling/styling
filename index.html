@@ -178,7 +178,7 @@ R.today=function(){
  else if(FP)h+='<p><b>איך הרגשת?</b></p><div class="fe">'+FE.map(function(e,i){return '<button onclick="fin('+(i+1)+')">'+e+'</button>'}).join("")+'</div><input id="nt" placeholder="משפט אחד על מה שהרגשת (לא חובה)">';
  else h+='<div class="row"><button class="btn" onclick="FP=1;render()">עשיתי את זה</button><button class="btn ghost" onclick="mkch(S.ch.i+1);render()">צעד אחר</button></div>';
  if(S.msg)h+='<div class="quote">'+S.msg+'</div>';
- h+='</div><div class="card"><h2>לאיזו הזדמנות?</h2><div class="sws" id="ocs"></div><h2>איך את רוצה להרגיש?</h2><div class="emos" id="emos"></div><button class="btn" style="width:100%" onclick="gen()">הרכיבי לי לוק</button><div id="out"></div></div>';
+ h+='</div><div class="card"><h2>לאיזו הזדמנות?</h2><div class="sws" id="ocs"></div><h2>איך את רוצה להרגיש?</h2><div class="emos" id="emos"></div><h2>מה את צריכה מהבגדים היום?</h2><p class="mute" style="margin:-4px 0 8px">לא חובה. הלוק יעדיף בגדים שנתת להם את התפקיד הזה במפת הארון.</p><div class="sws" id="rls"></div><button class="btn" style="width:100%" onclick="gen()">הרכיבי לי לוק</button><div id="out"></div></div>';
  return h};
 var OC="daily",OCC={daily:{n:"יומיומי",e:"🏠"},
 wed:{n:"חתונה",e:"💍",dress:1,avoid:["לבן"],c:["ורוד","כחול","ירוק","סגול","אדום"],tip:"לבן שמור לכלה. בחרי משהו שמרגיש חגיגי ונוח לרקוד בו, ואם בא לך, זו הזדמנות לנסות צבע או אקססורי שלא העזת עליו.",q:"איפה בחתונה את רוצה להיות, במרכז או בצד? מה הלוק צריך לתת לך כדי להרגיש שם בנוח?"},
@@ -196,21 +196,31 @@ function fin(f){var c=S.ch,it=c.id?byId(c.id):null,n=$("nt");
  if(r.length==3&&r.every(function(x){return x.f>=4})&&S.lvl<5){S.lvl++;S.msg="שלוש פעמים ברצף הרגשת טוב. עברת לשלב "+S.lvl+": "+LV[S.lvl]+"."}
  else S.msg=f>=4?"איזה יופי. שימי לב מה בדיוק עשה לך טוב.":f<=2?"גם תחושה לא נעימה היא מידע. לא כל צעד חייב להרגיש טוב מיד, ואפשר להישאר באותו שלב כמה שצריך.":"תודה ששיתפת. עוד ניסיון קטן ונראה.";
  if(ws)S.msg+=" המשאלה “"+ws.t+"” סומנה ✨.";FP=0;sv();render()}
-function drawEmos(){$("ocs").innerHTML=Object.keys(OCC).map(function(k){return '<button class="emo'+(k==OC?' on':'')+'" style="padding:8px 12px" onclick="OC=\''+k+'\';drawEmos()">'+OCC[k].e+' '+OCC[k].n+'</button>'}).join("");$("emos").innerHTML=Object.keys(EMO).filter(function(k){return k!="none"}).map(function(k){var o=EMO[k];return '<button class="emo'+(k==EM?' on':'')+'" onclick="EM=EM==\''+k+'\'?\'none\':\''+k+'\';drawEmos()"><b>'+o.e+'</b>'+o.n+'</button>'}).join("")}
+var RL="",RLN={armor:"הגנה",hug:"נחמה",stage:"שיראו אותי",hide:"לא לבלוט",memory:"משהו יקר איתי"},
+EMR={confident:["armor","stage"],soft:["hug"],joy:["stage"],calm:["hug"],creative:["stage"],grounded:["armor","hug"]},
+RLT={armor:"ביום שצריך הגנה, הבגדים יכולים להחזיק אותך. שימי לב בערב: האם השריון עזר לך לעמוד יציב, ואיפה אולי כבר לא היה צורך בו?",
+hug:"מותר לבחור נוחות ועדינות. בדים רכים וגזרות שעוטפות הם דרך לטפל בעצמך היום.",
+stage:"היום את בוחרת שיראו אותך. שימי לב איך מרגיש המבט של אחרים, ואיך מרגיש המבט שלך על עצמך.",
+hide:"זה בסדר לרצות לא לבלוט היום. שימי לב בערב: האם המסתור שמר עלייך, או מנע ממך משהו שרצית?",
+memory:"את לוקחת איתך היום משהו יקר. מה הבגד הזה מזכיר לך, ואיך זה משפיע על היום שלך?"};
+function drawRl(){var e=$("rls");if(!e)return;if(!S.items.some(function(i){return ROLE[i.role]})){e.innerHTML='<p class="mute" style="margin:0">עוד אין בארון בגדים עם תפקיד רגשי. אפשר לתת להם תפקיד ב“מפת הארון” בלשונית “הארון”.</p>';return}
+ e.innerHTML=Object.keys(RLN).map(function(r){return '<button class="emo'+(RL==r?' on':'')+'" style="padding:6px 10px;font-size:13px" onclick="RL=RL==\''+r+'\'?\'\':\''+r+'\';drawRl()">'+ROLE[r].e+' '+RLN[r]+' <span class="mute">· '+ROLE[r].n+'</span></button>'}).join("")}
+function drawEmos(){drawRl();$("ocs").innerHTML=Object.keys(OCC).map(function(k){return '<button class="emo'+(k==OC?' on':'')+'" style="padding:8px 12px" onclick="OC=\''+k+'\';drawEmos()">'+OCC[k].e+' '+OCC[k].n+'</button>'}).join("");$("emos").innerHTML=Object.keys(EMO).filter(function(k){return k!="none"}).map(function(k){var o=EMO[k];return '<button class="emo'+(k==EM?' on':'')+'" onclick="EM=EM==\''+k+'\'?\'none\':\''+k+'\';drawEmos()"><b>'+o.e+'</b>'+o.n+'</button>'}).join("")}
 function pick(cat,pv){if(pv&&par(pv.cat)==cat)return pv;var l=S.items.filter(function(i){return par(i.cat)==cat});if(!l.length)return null;var pref=EMO[EM].c,oc=OCC[OC];
- l.forEach(function(i){i.s=(anyIn(pref,i)?3:(allNeu(i)?1:0))+(oc.c&&anyIn(oc.c,i)?2:0)-(oc.avoid&&anyIn(oc.avoid,i)?5:0)+Math.random()*2.2});
+ l.forEach(function(i){i.s=(anyIn(pref,i)?3:(allNeu(i)?1:0))+(oc.c&&anyIn(oc.c,i)?2:0)-(oc.avoid&&anyIn(oc.avoid,i)?5:0)+(RL?(i.role==RL?4:0):(EMR[EM]&&EMR[EM].indexOf(i.role)>-1?1.5:0))+Math.random()*2.2});
  l.sort(function(a,b){return b.s-a.s});return l[0]}
 function gen(){
  var pv=S.mode=="deep"&&S.ch&&S.ch.id&&!S.log.some(function(x){return x.d==today()})?byId(S.ch.id):null,P2=[],dr=pick("dress",pv),tp=pick("top",pv),bt=pick("bottom",pv);
  var sep=pv&&(par(pv.cat)=="top"||par(pv.cat)=="bottom");
- if(dr&&(pv&&par(pv.cat)=="dress"||(!sep&&(!(tp&&bt)||Math.random()<(OCC[OC].dress?.75:OCC[OC].outer?.1:.4)))))P2.push(dr);
+ var rD=RL&&dr&&dr.role==RL,rS=RL&&tp&&bt&&(tp.role==RL||bt.role==RL);
+ if(dr&&(pv&&par(pv.cat)=="dress"||(!sep&&(!(tp&&bt)||(rD&&!rS)||(!(rS&&!rD)&&Math.random()<(OCC[OC].dress?.75:OCC[OC].outer?.1:.4))))))P2.push(dr);
  else if(tp&&bt)P2.push(tp,bt);
  else{$("out").innerHTML='<div class="quote"><p>עוד אין מספיק בארון להרכבת לוק, ואין צורך להכניס הכל. לוק של “'+EMO[EM].n+'”: חפשי בארון משהו ב'+(EMO[EM].c.length?EMO[EM].c:["ג׳ינס","לבן","שחור"]).slice(0,3).join(", ")+' ושלבי אותו עם מה שאת כבר אוהבת ללבוש.</p></div>';return}
  var o=pick("outer",pv);if(o&&(pv==o||OCC[OC].outer||Math.random()<.6))P2.push(o);
  var s=pick("shoes",pv);if(s)P2.push(s);var a=pick("acc",pv);if(a)P2.push(a);
  var E=EMO[EM];
- $("out").innerHTML='<h2 style="margin-top:14px">'+(EM=="none"?'🌸 הלוק להיום':E.e+' לוק של “'+E.n+'”')+'</h2>'+P2.map(function(i){return '<div class="piece">'+sw(i)+'<div>'+esc(i.name)+(i==pv?' ⭐':'')+'<div class="mute">'+CATS[i.cat]+' · '+cn(i)+'</div>'+(i.story?'<div class="mute"><i>♡ '+esc(i.story)+'</i></div>':'')+'</div></div>'}).join("")+
- '<div class="quote">'+(OC!="daily"?'<p><b>'+OCC[OC].e+' '+OCC[OC].n+':</b> '+OCC[OC].tip+'</p>'+(S.mode=="deep"?'<p><b>שאלה לפני שיוצאים:</b> '+OCC[OC].q+'</p>':''):'')+(EM!="none"?'<p><b>למה זה עובד:</b> '+E.tip+'</p><p><b>משפט ללבוש איתו:</b> “'+E.aff+'”</p>':'')+(pv?'<p class="mute">⭐ הפריט של הצעד היום.</p>':'')+'</div><button class="btn ghost" style="margin-top:10px" onclick="gen()">עוד אפשרות</button>'}
+ $("out").innerHTML='<h2 style="margin-top:14px">'+(EM=="none"?'🌸 הלוק להיום':E.e+' לוק של “'+E.n+'”')+'</h2>'+P2.map(function(i){return '<div class="piece">'+sw(i)+'<div>'+esc(i.name)+(i==pv?' ⭐':'')+'<div class="mute">'+CATS[i.cat]+' · '+cn(i)+(S.mode=="deep"?rTag(i):'')+'</div>'+(i.story?'<div class="mute"><i>♡ '+esc(i.story)+'</i></div>':'')+'</div></div>'}).join("")+
+ '<div class="quote">'+(RL&&S.mode=="deep"?'<p><b>'+ROLE[RL].e+' '+RLN[RL]+':</b> '+(P2.some(function(i){return i.role==RL})?RLT[RL]:'אין בלוק הזה בגד שסימנת כ“'+ROLE[RL].n+'”, כי עוד אין כזה בקבוצות האלה בארון. אולי יש בארון בגד שממלא את התפקיד הזה ועוד לא קיבל אותו? אפשר לסמן במפת הארון.')+'</p>':'')+(OC!="daily"?'<p><b>'+OCC[OC].e+' '+OCC[OC].n+':</b> '+OCC[OC].tip+'</p>'+(S.mode=="deep"?'<p><b>שאלה לפני שיוצאים:</b> '+OCC[OC].q+'</p>':''):'')+(EM!="none"?'<p><b>למה זה עובד:</b> '+E.tip+'</p><p><b>משפט ללבוש איתו:</b> “'+E.aff+'”</p>':'')+(pv?'<p class="mute">⭐ הפריט של הצעד היום.</p>':'')+'</div><button class="btn ghost" style="margin-top:10px" onclick="gen()">עוד אפשרות</button>'}
 var PI=null,IC=null,IM="",RGB={};
 Object.keys(C).forEach(function(k){var h=C[k];if(h.charAt(0)!="#")return;RGB[k]=[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]});
 function qa(s){return esc(s||"").replace(/"/g,"&quot;")}
