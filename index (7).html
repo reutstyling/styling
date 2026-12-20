@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>סטיילינג מהלב</title>
+<meta name="claude:search" content="סטיילינג מהלב: אפליקציית סטיילינג תרפי בעברית לנשים. מוסיפים בגדים מהארון, עונים על שאלות מנחות על הקשר בין בגד לרגש, מקבלים כל יום צעד קטן לפתיחות לחוויה (צבע חדש, אקססורי, פריט שלא מעזים ללבוש) ועוקבים אחרי ההתקדמות. נראית כמו יומן אישי רך וצבעוני.">
+<style>
+:root{--bg:#fbf6f1;--card:#fff;--ink:#2b2327;--mute:#7a6d73;--accent:#b4506f;--accent2:#f3dfe6;--line:#eadfd9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1619;--card:#272024;--ink:#f4ebee;--mute:#b2a3a9;--accent:#e58aa8;--accent2:#3a2630;--line:#3a2f34}}
+:root[data-theme="dark"]{--bg:#1b1619;--card:#272024;--ink:#f4ebee;--mute:#b2a3a9;--accent:#e58aa8;--accent2:#3a2630;--line:#3a2f34}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Assistant","Heebo",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:8px 0 2px}h2{font-size:19px;margin:0 0 8px}
+.sub,.mute{color:var(--mute)}.sub{margin:0 0 16px}.mute{font-size:14px}
+.tabs{display:flex;gap:4px;background:var(--accent2);padding:5px;border-radius:14px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;color:var(--ink);padding:9px 2px;border-radius:10px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 4px #0002}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;margin-bottom:8px}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1}
+.btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:12px 16px;border-radius:12px;cursor:pointer}
+.btn.ghost{background:var(--accent2);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);font-size:14px}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid #0003;flex:none}
+.item small{color:var(--mute);display:block}
+.item button,.x{margin-inline-start:auto;border:0;background:none;color:var(--mute);cursor:pointer;font-size:18px}
+.emos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.emo{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 4px;font:inherit;cursor:pointer}
+.emo b{display:block;font-size:22px}.emo.on{border-color:var(--accent);background:var(--accent2)}
+.piece{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.piece:last-child{border:0}
+.quote{background:var(--accent2);border-radius:14px;padding:12px;margin-top:10px}.quote p{margin:0 0 6px}
+.fe{display:flex;gap:6px;margin-bottom:8px}.fe button{flex:1;font-size:26px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px;cursor:pointer}
+.lv{display:flex;gap:6px;margin-bottom:6px}.lv i{flex:1;height:10px;border-radius:6px;background:var(--line)}.lv i.on{background:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:10px 0;font-size:13px}
+.stats b{display:block;font-size:24px;color:var(--accent)}
+.sws{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.hide{display:none}details{margin-top:8px}summary{cursor:pointer;font-weight:600}
+.q{font-size:18px;font-weight:600;margin:6px 0 10px}
+.quote:empty{display:none}
+.pc{background:linear-gradient(135deg,var(--accent2),var(--card));border:1px solid var(--line);border-radius:22px;padding:20px;text-align:center;margin-bottom:8px}.pc h2{margin:2px 0 10px}
+.th{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.ph{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-bottom:8px;background:var(--bg)}
+.foot{text-align:center;color:var(--mute);font-size:12px;margin-top:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-bottom:10px}
+.tile img,.tile .tb{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.tile .tb{display:flex;align-items:center;justify-content:center;font-size:30px;text-shadow:0 1px 3px #0005}
+.tc{font-size:13px;margin-top:4px}.tc small{display:block;color:var(--mute);font-size:11px}
+a.btn{text-decoration:none;text-align:center;display:block;color:#fff}a.btn.ghost{color:var(--accent)}
+.row>a.btn{flex:1}
+h1{color:var(--accent)}
+:root[data-tab="today"]{--accent:#c2577a;--accent2:#f8e1e8;--bg:#fbf3f5}
+@media (prefers-color-scheme:dark){:root[data-tab="today"]:not([data-theme="light"]){--accent:#ee8aa8;--accent2:#3a2229;--bg:#1d1619}}
+:root[data-tab="path"]{--accent:#8e2c48;--accent2:#efd3da;--bg:#f8eef0}
+@media (prefers-color-scheme:dark){:root[data-tab="path"]:not([data-theme="light"]){--accent:#e58aa0;--accent2:#3b2128;--bg:#1c1417}}
+:root[data-tab="dare"]{--accent:#d9655a;--accent2:#fde3de;--bg:#fcf1ee}
+@media (prefers-color-scheme:dark){:root[data-tab="dare"]:not([data-theme="light"]){--accent:#f0968c;--accent2:#3d2522;--bg:#1e1614}}
+:root[data-tab="insp"]{--accent:#9b5fb5;--accent2:#efe0f6;--bg:#f7f1fa}
+@media (prefers-color-scheme:dark){:root[data-tab="insp"]:not([data-theme="light"]){--accent:#c79ae0;--accent2:#32243b;--bg:#1a1620}}
+:root[data-tab="closet"]{--accent:#c97b63;--accent2:#f6e4dc;--bg:#fbf3ee}
+@media (prefers-color-scheme:dark){:root[data-tab="closet"]:not([data-theme="light"]){--accent:#e0a08b;--accent2:#3a2a22;--bg:#1d1815}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>סטיילינג מהלב 🌸</h1>
+  <p class="sub">להכיר את עצמך דרך הבגדים, בצעדים קטנים.</p>
+  <div class="tabs" id="tabs"></div>
+  <div id="v"></div>
+  <p class="foot"><button class="btn ghost" id="mb" style="font-size:12px;padding:6px 12px" onclick="setMode(S.mode=='deep'?'light':'deep')"></button> <button class="btn ghost" style="font-size:12px;padding:6px 12px" onclick="S.seen=0;render()">על האפליקציה</button></p>
+  <p class="foot">כלי להתבוננות עצמית, אינו תחליף לטיפול. אפשר לדלג על כל שאלה.</p>
+</div>
+<script>
+var C={"שחור":"#1c1c1c","לבן":"#fafafa","אפור":"#9a9a9a","בז׳":"#d8c3a5","חום":"#7b5236","ג׳ינס":"#4a6a95","אדום":"#c8372d","כתום":"#e8833a","צהוב":"#f0c93a","ירוק":"#4f8a5b","תכלת":"#8cc4e0","כחול":"#2c4a8a","סגול":"#7a4f9e","ורוד":"#e79ab5","בורדו":"#6d1f35","זית":"#6b6b2e","לבנדר":"#b9a3d9","טורקיז":"#1fa6a6","זהב":"#c9a227","כסף":"#c0c0c8","צבעוני":"conic-gradient(#c8372d,#f0c93a,#4f8a5b,#2c4a8a,#7a4f9e,#c8372d)"};
+var N=["שחור","לבן","אפור","בז׳","ג׳ינס","כסף"];
+var CATS={top:"חולצה / טופ",pants:"מכנסיים",skirt:"חצאית",dress:"שמלה",jumpsuit:"אוברול",jacket:"ז׳קט",coat:"מעיל",shoes:"נעליים",acc:"אקססוריז"};
+function par(c){return c=="pants"||c=="skirt"?"bottom":c=="dress"||c=="jumpsuit"?"dress":c=="jacket"||c=="coat"?"outer":c}
+function mig(){S.items.forEach(function(i){if(i.cat=="bottom")i.cat=/חצאית/.test(i.name)?"skirt":"pants";else if(i.cat=="outer")i.cat=/מעיל|טרנץ/.test(i.name)?"coat":"jacket";else if(i.cat=="dress"&&/אוברול|סרבל/.test(i.name))i.cat="jumpsuit"});
+ S.insp.forEach(function(n){n.tags=n.tags.map(function(t){return t=="bottom"?"pants":t=="outer"?"jacket":t})})}
+var LV=["","מתבוננת","נגיעה קטנה","צבע חדש","פריט נועז בבית","יוצאת איתו"];
+var FE=["😣","😕","😐","🙂","😍"];
+var CH={1:["בחרי פריט אחד שאת אוהבת והסתכלי עליו דקה. מה הוא מספר עלייך?","לבשי היום משהו רק כי הוא נעים לך במגע.","עמדי מול המראה עם בגד אהוב ושאלי: מה הוא אומר עליי בלי מילים?","בחרי בגד וכתבי משפט אחד: האם הוא מרגיש עלייך כמו חיבוק, הגנה או חופש?","שימי לב היום ברגע שבו החלטת מה ללבוש: האם זה היה בשבילך או בשביל המבט של אחרים?","נזכרי בבגד שקיבלת עליו מחמאה. מה בו מרגיש לך נכון?"],
+2:["הוסיפי היום אקססורי אחד: צעיף, תיק, עגילים או גרביים בצבע.","הוסיפי נגיעת צבע קטנה אחת ללוק הרגיל שלך.","החליפי היום את התכשיט או השעון הקבועים באחרים.","נסי חגורה, כובע או משקפי שמש שאת בדרך כלל לא לובשת.","הוסיפי שכבה אחת שלא בחרת לאחרונה: ז׳קט, קרדיגן או צעיף.","בחרי תיק או נעליים בצבע שונה מהרגיל."],
+3:["נסי היום צבע חדש, כזה שלא לבשת לאחרונה.","שלבי היום שני צבעים שעוד לא שילבת.","שימי צבע חדש ליד הפנים: צעיף, חולצה או עגילים.","הוסיפי בכמות קטנה צבע שחשבת עליו “זה לא אני”.","בחרי צבע שמתאים למצב הרוח שאת רוצה היום, והרכיבי סביבו לוק.","נסי היום הדפס או טקסטורה שלא לבשת הרבה זמן."],
+4:["לבשי היום בבית, לשעה, פריט שאת לא מעזה ללבוש. רק בשבילך.","לבשי את הפריט מול המראה, נשמי, ושימי לב מה את מרגישה.","לבשי אותו בזמן משהו יומיומי בבית, כמו קפה או סידור.","שלבי אותו עם בגדים מוכרים ונוחים, ושימי לב איך הוא מרגיש בתוך המראה המוכר.","לבשי אותו עשר דקות, ואז כתבי מה הפתיע אותך.","לבשי אותו ושימי שיר שמתאים למצב הרוח שלו."],
+5:["צאי עם הפריט למקום מוכר ובטוח.","לבשי את הפריט לכל היום, וכתבי בערב איך היה.","לבשי אותו לפגישה עם חברה קרובה, ואם בא לך, ספרי לה שזה צעד חדש.","צאי איתו לסידור קצר ליד הבית.","בחרי מראש משפט שיעזור לך אם תרגישי חשופה, כמו “אני לובשת את זה בשבילי”, ולבשי אותו.","לבשי אותו לחצי יום. אם בא לך להחליף אחר כך, זה בסדר גמור."]};
+var EMO={none:{e:"🌸",n:"יומיומי",c:[],tip:"",aff:""},confident:{e:"💪",n:"בטוחה",c:["אדום","שחור","כחול","ג׳ינס","בורדו"],tip:"קווים ברורים וצבע עז אחד נותנים תחושת עמידה יציבה.",aff:"אני תופסת מקום, ומותר לי."},
+soft:{e:"🧸",n:"רכה",c:["ורוד","בז׳","לבן","תכלת","לבנדר"],tip:"גוונים עדינים ובדים נעימים מזמינים עדינות כלפי עצמך.",aff:"היום מותר לי להיות עדינה כלפי עצמי."},
+joy:{e:"☀️",n:"שמחה",c:["צהוב","כתום","ורוד","תכלת","זהב"],tip:"צבעים חמים ומוארים מושכים תשומת לב אל מה שטוב.",aff:"אני נותנת לשמחה מקום."},
+calm:{e:"🌿",n:"רגועה",c:["ירוק","תכלת","בז׳","לבן","זית"],tip:"גווני טבע ופשטות מורידים רעש ומחזירים נשימה.",aff:"אני לא חייבת למהר."},
+creative:{e:"🎨",n:"יצירתית",c:["סגול","כתום","ירוק","אדום","טורקיז","צבעוני"],tip:"שילוב לא צפוי של צבעים נותן רשות לשחק.",aff:"מותר לי לנסות, בלי לטעות."},
+grounded:{e:"🪨",n:"מקורקעת",c:["חום","ירוק","שחור","אפור","זית","בורדו"],tip:"גווני אדמה ובדים כבדים יותר נותנים תחושת יציבות.",aff:"אני כאן, ברגליים שלי."}};
+var SUBS={pants:["ג׳ינס ישר","ג׳ינס רחב","ג׳ינס צמוד","ג׳ינס מתרחב","מכנסי בד","מכנסי חליפה"],shoes:["סניקרס","נעלי בלרינה","עקב","מגפיים","סנדלים","כפכפים"]};
+var SEAS={winter:{n:"חורף",e:"❄️",en:"winter",tip:"שכבות, מעיל ומגפיים, וצעיף כנגיעת צבע."},spring:{n:"אביב",e:"🌷",en:"spring",tip:"שכבה קלה שאפשר להסיר, ופריט אחד בצבע רענן."},summer:{n:"קיץ",e:"☀️",en:"summer",tip:"בדים קלים ונושמים, וצבעים בהירים."},autumn:{n:"סתיו",e:"🍂",en:"autumn",tip:"שכבות עדינות, גווני אדמה וז׳קט או קרדיגן."}};
+var BODY={hour:{n:"שעון חול",tip:"גזרות שמדגישות את המותן, כמו חגורה, גזרה גבוהה או שמלה עם קו מותן.",subs:["ג׳ינס ישר","ג׳ינס צמוד","ג׳ינס מתרחב"]},
+pear:{n:"אגס",tip:"חולצות עם פרט או צבע בחלק העליון, ומכנסיים בגזרה ישרה או מתרחבת.",subs:["ג׳ינס ישר","ג׳ינס מתרחב"]},
+rect:{n:"מלבן",tip:"שכבות, חגורה וחצאיות עם נפח יוצרות קווים נוספים.",subs:["ג׳ינס רחב","ג׳ינס ישר"]},
+inv:{n:"משולש הפוך",tip:"מכנסיים רחבים או חצאיות מתרחבות, וצווארון פתוח שמרכך את הקו העליון.",subs:["ג׳ינס רחב","ג׳ינס מתרחב"]},
+apple:{n:"תפוח",tip:"בדים זורמים, גזרת אימפריה ומכנסיים בגזרה ישרה.",subs:["ג׳ינס ישר","מכנסי בד"]}};
+var FOOT={wide:{n:"רגל רחבה",tip:"נעליים עם חלק קדמי רחב ורך, כמו סניקרס או בלרינה, נותנות נוחות לאורך היום."},narrow:{n:"רגל צרה",tip:"נעליים עם רצועה או שרוך מחזיקות את הרגל היטב."},comfort:{n:"רגישה, נוחות מעל הכל",tip:"נוחות קודם: סוליה רכה ויציבה, ועקב נמוך אם בכלל."}};
+var ENCOL={"שחור":"black","לבן":"white","אפור":"gray","בז׳":"beige","חום":"brown","ג׳ינס":"denim","אדום":"red","כתום":"orange","צהוב":"yellow","ירוק":"green","תכלת":"light blue","כחול":"blue","סגול":"purple","ורוד":"pink","בורדו":"burgundy","זית":"olive","לבנדר":"lavender","טורקיז":"turquoise","זהב":"gold","כסף":"silver","צבעוני":"colorful"};
+var ENCAT={top:"top",pants:"pants",skirt:"skirt",dress:"dress",jumpsuit:"jumpsuit",jacket:"jacket",coat:"coat",shoes:"shoes",acc:"accessories"};
+function curSeason(){var v=(S.prof||{}).season;if(v&&SEAS[v])return v;var m=new Date().getMonth()+1;return m==12||m<=2?"winter":m<=5?"spring":m<=9?"summer":"autumn"}
+function ssc(i){var z=curSeason(),c=i.cat,b=i.sub||"",x=0;
+ if(c=="coat")x=z=="winter"?3:z=="summer"?-6:z=="autumn"?1.5:0;
+ if(c=="jacket")x=z=="summer"?-4:1;
+ if(c=="shoes"){if(b=="סנדלים"||b=="כפכפים")x=z=="summer"?3:z=="winter"?-4:0;if(b=="מגפיים")x=z=="winter"?3:z=="summer"?-5:z=="autumn"?1.5:0;if(b=="סניקרס"||b=="נעלי בלרינה")x=1}
+ if(c=="acc"&&/צעיף/.test(i.name))x=z=="winter"?2:z=="summer"?-3:0;
+ return x}
+function bsc(i){var pr=S.prof||{},x=0;
+ if(i.cat=="pants"&&pr.body&&BODY[pr.body]&&BODY[pr.body].subs.indexOf(i.sub)>-1)x+=1.5;
+ if(i.cat=="shoes"&&(pr.foot=="wide"||pr.foot=="comfort")){if(i.sub=="סניקרס"||i.sub=="נעלי בלרינה")x+=2;if(i.sub=="עקב")x-=3}
+ return x}
+function cs(i){return CATS[i.cat]+(i.sub?' · '+i.sub:'')+' · '+cn(i)}
+function subSel(cat,id,val){var l=SUBS[cat];if(!l)return "";return '<select id="'+id+'"><option value="">סוג (לא חובה)</option>'+l.map(function(x){return '<option'+(x==val?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'}
+function hook(){var c=$("cat");if(c)c.onchange=function(){$("subw").innerHTML=subSel(c.value,"sub","")};var e=$("ec");if(e)e.onchange=function(){$("esw").innerHTML=subSel(e.value,"esb","")}}
+var EMS=[];
+function mkMix(){var w={},c=[],n=[],e=[],t=[],a=[];EMS.forEach(function(k){var o=EMO[k];n.push(o.n);e.push(o.e);t.push(EMS.length>1?o.n+": "+o.tip:o.tip);a.push(o.aff);o.c.forEach(function(x){w[x]=(w[x]||0)+1;if(c.indexOf(x)<0)c.push(x)})});
+ EMO.mix={c:c,w:w,n:n.join(" + "),e:e.join(""),tip:t.join("<br>"),aff:a.join(" ")};EM=EMS.length?"mix":"none"}
+function tgE(k){var i=EMS.indexOf(k);if(i>-1)EMS.splice(i,1);else{if(EMS.length>=3)EMS.shift();EMS.push(k)}mkMix();drawEmos()}
+function ems(i){var w=EMO[EM].w;if(!w)return 0;return Math.max.apply(null,ic(i).map(function(c){return w[c]||0}).concat([0]))}
+function setP(k,v){S.prof=S.prof||{};S.prof[k]=v;sv()}
+function waLink(t){var n=((S.prof||{}).wa||"").replace(/\D/g,"");if(n.charAt(0)=="0")n="972"+n.slice(1);return "https://wa.me/"+n+"?text="+encodeURIComponent(t)}
+var ICO={top:"👚",pants:"👖",skirt:"👗",dress:"👗",jumpsuit:"👗",jacket:"🧥",coat:"🧥",shoes:"👟",acc:"🧣"};
+function tile(i,pv){var d=i.img?gT(i.id):"";return '<div class="tile">'+(d?'<img src="'+d+'">':'<div class="tb" style="background:'+bg(ic(i))+'"><span>'+(ICO[i.cat]||"")+'</span></div>')+'<div class="tc">'+esc(i.name)+(i==pv?' ⭐':'')+'<small>'+esc(cs(i))+'</small>'+(i.story?'<small><i>♡ '+esc(i.story)+'</i></small>':'')+'</div></div>'}
+function profCard(){var p=S.prof||{};
+ function o(m,k,sel){return '<option value="'+k+'"'+(sel==k?' selected':'')+'>'+m+'</option>'}
+ return '<details class="card"><summary>🎯 התאמה אישית (לא חובה)</summary><p class="mute">מה שתבחרי ישפיע על ההצעות. אפשר לא לציין. בלי מידות ובלי משקל.</p>'+
+ '<p class="mute">עונה</p><select onchange="setP(\'season\',this.value)">'+o("לפי התאריך","auto",p.season||"auto")+Object.keys(SEAS).map(function(k){return o(SEAS[k].n,k,p.season)}).join("")+'</select>'+
+ '<p class="mute">מבנה גוף, לפי ההגדרות המקובלות בסטיילינג</p><select onchange="setP(\'body\',this.value)">'+o("מעדיפה לא לציין","",p.body||"")+Object.keys(BODY).map(function(k){return o(BODY[k].n,k,p.body)}).join("")+'</select>'+
+ '<p class="mute">כף הרגל ונוחות</p><select onchange="setP(\'foot\',this.value)">'+o("אין העדפה","",p.foot||"")+Object.keys(FOOT).map(function(k){return o(FOOT[k].n,k,p.foot)}).join("")+'</select>'+
+ '<p class="mute">מספר וואטסאפ לשליחה לעצמי (נשמר רק במכשיר)</p><input type="tel" value="'+qa(p.wa||"")+'" placeholder="050-0000000" onchange="setP(\'wa\',this.value)"></details>'}
+var PATHS=[
+{id:"feel",e:"🧶",t:"מה הבגד גורם לי להרגיש?",d:"בוחרת פריט מהארון ובודקת מה הוא עושה לך. 3 שאלות.",need:1,q:[
+"איך הבגד מרגיש על העור ובמרחק מהגוף? מחבק, מגן, מצמצם או משחרר?",
+"מה הצבע שלו מעורר בך? איזה מצב רוח את מרגישה כשהוא עליך?",
+"הבחירה בו הייתה בשבילך או בשביל המבט של אחרים? מה היית משנה?"]},
+{id:"want",e:"🌟",t:"מה אני רוצה להרגיש ולספר על עצמי?",d:"המרחק בין מי שאת היום למי שאת רוצה להיות. 3 שאלות.",q:[
+"איך את רוצה להרגיש היום, ואיך תרצי להרגיש בעוד חודש?",
+"מה היית רוצה שהבגדים שלך יספרו עלייך בלי מילים?",
+"איזה בגד בארון כבר מחזיק חלק ממי שהיית רוצה להיות?"]},
+{id:"dare",e:"🔥",t:"מה אני לא מעזה ללבוש וממש רוצה?",d:"מפרקים את הפחד לצעדים קטנים. 3 שאלות.",q:[
+"איזה בגד, צבע או אקססורי את מסתכלת עליו ואומרת בלב “זה לא אני”, אבל קצת רוצה?",
+"מה את מדמיינת שיגידו אם תלבשי אותו, ומה הדבר הכי טוב שיכול לקרות?",
+"מהו הצעד הקטן ביותר שנראה לך אפשרי השבוע, ובאיזה מקום בטוח היית מנסה אותו?"]},
+{id:"event",e:"🗓️",t:"מתכוננת לאירוע, חג או מפגש משפחתי",d:"שלוש שאלות מעשיות לפני שבוחרים מה ללבוש.",q:[
+"לאן את הולכת, ואיך את רוצה להרגיש שם?",
+"מה חשוב לך שיהיה נוח בלוק הזה, ומה כבר מתחיל להלחיץ אותך?",
+"מה הדבר האחד שהיית מוכנה לנסות הפעם, למשל צבע, אקססורי או גזרה?"]}];
+var S={prof:{},items:[],lvl:1,log:[],ans:[],wish:[],insp:[],shop:[],ch:null,msg:""},T="today",P=null,FP=0,EM="none";
+var R={};
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function today(){return new Date().toISOString().slice(0,10)}
+function rnd(a){return a.length?a[Math.floor(Math.random()*a.length)]:null}
+function byId(id){return S.items.filter(function(x){return x.id==id})[0]}
+function ld(){try{var r=localStorage.getItem("lookapp2");if(r)Object.assign(S,JSON.parse(r));else{var o=localStorage.getItem("lookapp-items");if(o)S.items=JSON.parse(o)||[]}}catch(e){}}
+function sv(){try{localStorage.setItem("lookapp2",JSON.stringify(S))}catch(e){}}
+function tab(t){T=t;S.msg="";P=null;FP=0;render()}
+function render(){
+ document.documentElement.setAttribute("data-tab",S.seen?T:"today");
+ if(!S.seen){$("tabs").innerHTML="";$("v").innerHTML=R.intro();return}
+ var tb=S.mode=="light"?[["today","הלוק שלי"],["insp","השראה"],["closet","הארון"]]:[["today","היום"],["path","המסע"],["dare","אומץ"],["insp","השראה"],["closet","הארון"]];
+ $("tabs").innerHTML=tb.map(function(x){return '<button class="'+(x[0]==T?'on':'')+'" onclick="tab(\''+x[0]+'\')">'+x[1]+'</button>'}).join("");
+ $("v").innerHTML=(S.mode=="light"&&T=="today"?R.light():R[T]());$("mb").textContent=S.mode=="deep"?"מעבר למצב הרכבת לוקים בלבד":"מעבר למסע המלא";if(T=="today")drawEmos();hook()}
+function gT(id){try{return localStorage.getItem("lookitem"+id)||""}catch(e){return ""}}
+function ic(it){return [it.col].concat(it.xc||[])}
+function bg(cs){if(cs.length==1)return C[cs[0]];var n=cs.length,st=cs.map(function(c,i){var h=C[c].charAt(0)=="#"?C[c]:"#e79ab5";return h+" "+(i*100/n)+"% "+((i+1)*100/n)+"%"});return "linear-gradient(135deg,"+st.join(",")+")"}
+function anyIn(l,it){return ic(it).some(function(c){return l.indexOf(c)>-1})}
+function allNeu(it){return ic(it).every(function(c){return N.indexOf(c)>-1})}
+function cn(it){return ic(it).join(" · ")}
+var XC=[],XE=[];
+function xch(a,k){return Object.keys(C).map(function(c){return '<button class="emo'+(a.indexOf(c)>-1?' on':'')+'" style="padding:4px 8px;font-size:12px" onclick="tgX(\''+k+'\',\''+c+'\')">'+dot(c)+' '+c+'</button>'}).join("")}
+function tgX(k,c){var a=k=="X"?XC:XE,i=a.indexOf(c);if(i>-1)a.splice(i,1);else if(a.length<2)a.push(c);$(k=="X"?"xc":"xe").innerHTML=xch(a,k)}
+function sw(it){var d=it.img?gT(it.id):"";return d?'<img class="th" src="'+d+'">':'<span class="sw" style="background:'+bg(ic(it))+'"></span>'}
+function mkch(i){var l=S.lvl,it=null,tried=S.log.reduce(function(a,x){return a.concat(x.cols||[x.col])},[]);
+ if(l==2)it=rnd(S.items.filter(function(x){return x.cat=="acc"}));
+ else if(l==3){var a=S.items.filter(function(x){return ic(x).some(function(c){return tried.indexOf(c)<0&&N.indexOf(c)<0})});it=rnd(a.length?a:S.items.filter(function(x){return !allNeu(x)}))}
+ else if(l>=4)it=rnd(S.items.filter(function(x){return x.dare}));
+ else it=rnd(S.items);
+ var pl=[];S.ans.forEach(function(a){if(a.p=="want"&&a.q.indexOf("איך את רוצה להרגיש היום")==0)pl.push("כתבת שאת רוצה להרגיש: “"+a.a+"”. בחרי היום פריט אחד שמקרב אותך לזה.");if(l>=3&&a.p=="dare"&&a.q.indexOf("הצעד הקטן ביותר")>-1)pl.push("הצעד שכתבת לעצמך: “"+a.a+"”. נסי לעשות אותו היום.")});
+ if(l>=3)S.wish.forEach(function(w){if(w.done)return;pl.push(w.it&&byId(w.it)?{w:w,t:"מרשימת האומץ שלך: “"+w.t+"”. היום אפשר לנסות את הפריט שקשרת למשאלה הזאת."}:{w:w,t:"מרשימת האומץ שלך: “"+w.t+"”. אין צורך ללבוש אותו, מספיק לבחור משהו קטן שמתקרב אליו, כמו צבע או גזרה דומה."})});
+ var pe=pl.length&&i%2==0;
+ var pk=pe?pl[Math.floor(i/2)%pl.length]:null,lw=pk&&pk.w&&pk.w.it&&byId(pk.w.it)?pk.w:null;
+ S.ch={d:today(),i:i,l:l,t:pk?(pk.t||pk):CH[l][i%CH[l].length],id:pe?(lw?lw.it:null):(it?it.id:null),p:pe&&!lw?1:0,wid:lw?lw.id:null};sv()}
+R.today=function(){
+ if(!S.ch||S.ch.d!=today()||S.ch.l!=S.lvl)mkch(new Date().getDate());
+ var c=S.ch,it=c.id?byId(c.id):null,dn=S.log.filter(function(x){return x.d==today()})[0];
+ var h='<div class="card"><div class="mute">שלב '+S.lvl+' מתוך 5 · '+LV[S.lvl]+'</div><h2>הצעד הקטן להיום</h2><p>'+esc(c.t)+'</p>';
+ if(it)h+='<div class="piece">'+sw(it)+'<div>'+esc(it.name)+'<div class="mute">'+cn(it)+'</div>'+(it.story?'<div class="mute"><i>♡ '+esc(it.story)+'</i></div>':'')+'</div></div>';
+ else if(S.lvl>=2&&!c.p)h+=dn?'':'<div class="quote"><p><b>🔎 חפשי בארון:</b> '+HUNT[S.lvl]+'</p><input id="hn" placeholder="מה מצאת? למשל: צעיף פסים"><div class="row"><select id="hc">'+Object.keys(C).map(function(k){return '<option>'+k+'</option>'}).join("")+'</select><select id="hk">'+Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+CATS[k]+'</option>'}).join("")+'</select></div><button class="btn" onclick="found()">מצאתי, זה הפריט להיום</button></div>';
+ if(dn)h+='<p><b>✓ בוצע היום</b> '+FE[dn.f-1]+'</p>';
+ else if(FP)h+='<p><b>איך הרגשת?</b></p><div class="fe">'+FE.map(function(e,i){return '<button onclick="fin('+(i+1)+')">'+e+'</button>'}).join("")+'</div><input id="nt" placeholder="משפט אחד על מה שהרגשת (לא חובה)">';
+ else h+='<div class="row"><button class="btn" onclick="FP=1;render()">עשיתי את זה</button><button class="btn ghost" onclick="mkch(S.ch.i+1);render()">צעד אחר</button></div>';
+ if(S.msg)h+='<div class="quote">'+S.msg+'</div>';
+ h+='</div><div class="card"><h2>לאיזו הזדמנות?</h2><div class="sws" id="ocs"></div><h2>איך את רוצה להרגיש?</h2><p class="mute">אפשר לבחור עד 3 ולקבל שילוב.</p><div class="emos" id="emos"></div><button class="btn" style="width:100%" onclick="gen()">הרכיבי לי לוק</button><div id="out"></div></div>'+profCard();
+ return h};
+var OC="daily",OCC={daily:{n:"יומיומי",e:"🏠"},
+wed:{n:"חתונה",e:"💍",dress:1,avoid:["לבן"],c:["ורוד","כחול","ירוק","סגול","אדום"],tip:"לבן שמור לכלה. בחרי משהו שמרגיש חגיגי ונוח לרקוד בו, ואם בא לך, זו הזדמנות לנסות צבע או אקססורי שלא העזת עליו.",q:"איפה בחתונה את רוצה להיות, במרכז או בצד? מה הלוק צריך לתת לך כדי להרגיש שם בנוח?"},
+pro:{n:"מפגש מקצועי",e:"💼",outer:1,c:["שחור","כחול","אפור","ג׳ינס","בז׳"],tip:"קווים נקיים ושכבה עליונה נותנים תחושת מוכנות. אפשר להוסיף נגיעת צבע אחת שאת אוהבת.",q:"איזו תחושה את רוצה להשאיר באנשים שיפגשו אותך, ואיזה פריט מחזיק אותה?"},
+fam:{n:"אירוע משפחתי",e:"👪",c:["בז׳","ורוד","תכלת","ירוק","לבן"],tip:"משהו שנעים לשבת בו שעות, ושמרגיש אותך גם מול המבט המשפחתי.",q:"כמה מהבחירה היום היא בשבילך וכמה בשביל מה שיחשבו בני המשפחה? מה היית משנה אם אף אחד לא היה מסתכל?"},
+eve:{n:"ערב חגיגי",e:"✨",dress:1,c:["שחור","אדום","סגול","כחול"],tip:"פריט אחד שמרגיש חגיגי: טקסטורה, ברק או חיתוך שאת אוהבת.",q:"מה בלוק הזה גורם לך להרגיש ראויה לערב הזה?"},
+hol:{n:"חג",e:"🕯️",c:["לבן","תכלת","כחול","ורוד","זהב"],tip:"משהו חגיגי ונוח לשבת בו סביב שולחן ארוך, ועם נגיעה אחת שמרגישה כמו חג.",q:"איך את רוצה להרגיש סביב השולחן? מה הלוק הזה נותן לך שם?"}};
+var HUNT={2:"אקססורי אחד שלא לבשת לאחרונה, למשל צעיף, תיק או עגילים.",3:"פריט בצבע שלא לבשת לאחרונה.",4:"פריט שאת אוהבת ולא מעזה ללבוש.",5:"הפריט שבא לך ללבוש מחוץ לבית."};
+function found(){var n=$("hn").value.trim();if(!n)return;var it={id:Date.now()+Math.random(),name:n,cat:$("hk").value,col:$("hc").value,dare:S.lvl>=4};S.items.push(it);S.ch.id=it.id;sv();render()}
+function fin(f){var c=S.ch,it=c.id?byId(c.id):null,n=$("nt");
+ S.log.push({d:today(),l:S.lvl,t:c.t,item:it?it.name:"",col:it?it.col:"",cols:it?ic(it):[],dr:it&&it.dare?1:0,f:f,note:n?n.value.trim():""});
+ var ws=c.wid?S.wish.filter(function(w){return w.id==c.wid})[0]:null;
+ if(ws){ws.done=true;if(it){it.dare=false;it.dared=true}}
+ if(it&&it.dare){it.dare=false;it.dared=true}
+ var r=S.log.filter(function(x){return x.l==S.lvl}).slice(-3);
+ if(r.length==3&&r.every(function(x){return x.f>=4})&&S.lvl<5){S.lvl++;S.msg="שלוש פעמים ברצף הרגשת טוב. עברת לשלב "+S.lvl+": "+LV[S.lvl]+"."}
+ else S.msg=f>=4?"איזה יופי. שימי לב מה בדיוק עשה לך טוב.":f<=2?"גם תחושה לא נעימה היא מידע. לא כל צעד חייב להרגיש טוב מיד, ואפשר להישאר באותו שלב כמה שצריך.":"תודה ששיתפת. עוד ניסיון קטן ונראה.";
+ if(ws)S.msg+=" המשאלה “"+ws.t+"” סומנה ✨.";FP=0;sv();render()}
+function drawEmos(){$("ocs").innerHTML=Object.keys(OCC).map(function(k){return '<button class="emo'+(k==OC?' on':'')+'" style="padding:8px 12px" onclick="OC=\''+k+'\';drawEmos()">'+OCC[k].e+' '+OCC[k].n+'</button>'}).join("");$("emos").innerHTML=Object.keys(EMO).filter(function(k){return k!="none"&&k!="mix"}).map(function(k){var o=EMO[k];return '<button class="emo'+(EMS.indexOf(k)>-1?' on':'')+'" onclick="tgE(\''+k+'\')"><b>'+o.e+'</b>'+o.n+'</button>'}).join("")}
+function pick(cat,pv){if(pv&&par(pv.cat)==cat)return pv;var l=S.items.filter(function(i){return par(i.cat)==cat});if(!l.length)return null;var pref=EMO[EM].c,oc=OCC[OC];
+ l.forEach(function(i){i.s=(ems(i)>0?2+ems(i):(allNeu(i)?1:0))+ssc(i)+bsc(i)+(oc.c&&anyIn(oc.c,i)?2:0)-(oc.avoid&&anyIn(oc.avoid,i)?5:0)+Math.random()*2.2});
+ l.sort(function(a,b){return b.s-a.s});return l[0]}
+function gen(){
+ var pv=S.mode=="deep"&&S.ch&&S.ch.id&&!S.log.some(function(x){return x.d==today()})?byId(S.ch.id):null,P2=[],dr=pick("dress",pv),tp=pick("top",pv),bt=pick("bottom",pv);
+ var sep=pv&&(par(pv.cat)=="top"||par(pv.cat)=="bottom");
+ if(dr&&(pv&&par(pv.cat)=="dress"||(!sep&&(!(tp&&bt)||Math.random()<(OCC[OC].dress?.75:OCC[OC].outer?.1:.4)))))P2.push(dr);
+ else if(tp&&bt)P2.push(tp,bt);
+ else{$("out").innerHTML='<div class="quote"><p>עוד אין מספיק בארון להרכבת לוק, ואין צורך להכניס הכל. לוק של “'+EMO[EM].n+'”: חפשי בארון משהו ב'+(EMO[EM].c.length?EMO[EM].c:["ג׳ינס","לבן","שחור"]).slice(0,3).join(", ")+' ושלבי אותו עם מה שאת כבר אוהבת ללבוש.</p></div>';return}
+ var sn0=curSeason(),o=pick("outer",pv);if(o&&(pv==o||(OCC[OC].outer&&sn0!="summer")||sn0=="winter"||(sn0!="summer"&&Math.random()<.6))&&(pv==o||ssc(o)>-3))P2.push(o);
+ var s=pick("shoes",pv);if(s&&(pv==s||ssc(s)>-3))P2.push(s);var a=pick("acc",pv);if(a&&(pv==a||ssc(a)>-2))P2.push(a);
+ var E=EMO[EM],pr=S.prof||{},sn=curSeason();
+ var kw=P2.slice(0,3).map(function(i){return (ENCOL[ic(i)[0]]||"")+" "+(ENCAT[i.cat]||"")}).join(" + ");
+ var txt="הלוק שלי להיום 🌸\n"+P2.map(function(i){return "• "+i.name+" ("+cs(i)+")"}).join("\n")+(EM!="none"?"\n"+E.e+" "+E.n:"")+"\nמתוך סטיילינג מהלב";
+ var ex='<p><b>'+SEAS[sn].e+' '+SEAS[sn].n+':</b> '+SEAS[sn].tip+'</p>';
+ if(pr.body&&BODY[pr.body])ex+='<p><b>גזרה:</b> '+BODY[pr.body].tip+' <span class="mute">(הצעה להתחלה, לא כלל)</span></p>';
+ if(pr.foot&&FOOT[pr.foot])ex+='<p><b>נעליים:</b> '+FOOT[pr.foot].tip+'</p>';
+ $("out").innerHTML='<h2 style="margin-top:14px">'+(EM=="none"?'🌸 הלוק להיום':E.e+' לוק של “'+E.n+'”')+'</h2><div class="tiles">'+P2.map(function(i){return tile(i,pv)}).join("")+'</div>'+
+ '<div class="quote">'+(OC!="daily"?'<p><b>'+OCC[OC].e+' '+OCC[OC].n+':</b> '+OCC[OC].tip+'</p>'+(S.mode=="deep"?'<p><b>שאלה לפני שיוצאים:</b> '+OCC[OC].q+'</p>':''):'')+ex+(EM!="none"?'<p><b>למה זה עובד:</b> '+E.tip+'</p><p><b>משפט ללבוש איתו:</b> “'+E.aff+'”</p>':'')+(pv?'<p class="mute">⭐ הפריט של הצעד היום.</p>':'')+'</div>'+
+ '<div class="row" style="margin-top:10px"><button class="btn ghost" onclick="gen()">עוד אפשרות</button><a class="btn" href="'+waLink(txt)+'" target="_blank" rel="noopener noreferrer">📲 שליחה בוואטסאפ</a></div>'+
+ '<p class="mute"><a href="https://www.pinterest.com/search/pins/?q='+encodeURIComponent(SEAS[sn].en+" outfit "+kw)+'" target="_blank" rel="noopener noreferrer">🔍 השראה לאותו לוק בפינטרס</a></p>'}
+var PI=null,IC=null,IM="",RGB={};
+Object.keys(C).forEach(function(k){var h=C[k];if(h.charAt(0)!="#")return;RGB[k]=[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]});
+function qa(s){return esc(s||"").replace(/"/g,"&quot;")}
+function au(u){u=(u||"").trim();var l=u.toLowerCase();return (l.indexOf("http://")==0||l.indexOf("https://")==0)?qa(u):""}
+function lnk(u,t){var a=au(u);return a?'<a href="'+a+'" target="_blank" rel="noopener noreferrer">'+t+'</a>':""}
+function gI(id){try{return localStorage.getItem("lookimg"+id)||""}catch(e){return ""}}
+function dot(c){return '<span class="sw" style="display:inline-block;vertical-align:middle;background:'+C[c]+'"></span>'}
+function topCols(src,ctr){var t=document.createElement("canvas");t.width=t.height=40;var x=t.getContext("2d");if(ctr)x.drawImage(src,src.width*.25,src.height*.25,src.width*.5,src.height*.5,0,0,40,40);else x.drawImage(src,0,0,40,40);var d=x.getImageData(0,0,40,40).data,cnt={},i,k;
+ for(i=0;i<d.length;i+=4){var bk=null,bd=1e9;for(k in RGB){var q=RGB[k],e=Math.pow(d[i]-q[0],2)+Math.pow(d[i+1]-q[1],2)+Math.pow(d[i+2]-q[2],2);if(e<bd){bd=e;bk=k}}cnt[bk]=(cnt[bk]||0)+1}
+ return Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).filter(function(k){return cnt[k]>80}).slice(0,4)}
+function onImg(f){if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);PI={img:c.toDataURL("image/jpeg",.72),cols:topCols(c),tags:[],off:[],n:"",u:""};IM="";render()};im.onerror=function(){IM="לא הצלחתי לקרוא את התמונה. נסי קובץ אחר.";render()};im.src=r.result};r.readAsDataURL(f)}
+function keep(){if(PI){if($("pn"))PI.n=$("pn").value;if($("pu"))PI.u=$("pu").value}}
+function tgl(a,v){var i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1)}
+function tgT(k){keep();tgl(PI.tags,k);render()}
+function tgC(k){keep();tgl(PI.off,k);render()}
+function saveI(){keep();var id=Date.now();
+ if(S.insp.length>=24){IM="הלוח מלא (24 תמונות). אפשר למחוק תמונה ישנה.";render();return}
+ try{localStorage.setItem("lookimg"+id,PI.img)}catch(e){IM="אין מספיק מקום לשמור עוד תמונה. אפשר למחוק תמונות ישנות.";render();return}
+ S.insp.push({id:id,cols:PI.cols.filter(function(c){return PI.off.indexOf(c)<0}),tags:PI.tags,note:PI.n.trim(),link:PI.u.trim()});PI=null;IM="";sv();render()}
+function delI(id){S.insp=S.insp.filter(function(x){return x.id!=id});try{localStorage.removeItem("lookimg"+id)}catch(e){}if(IC==id)IC=null;sv();render()}
+function comp(id){IC=IC==id?null:id;render()}
+function toShop(id,cat){var n=S.insp.filter(function(x){return x.id==id})[0];if(!n)return;S.shop.push({id:Date.now()+Math.random(),t:CATS[cat]+(n.cols[0]?" · "+n.cols[0]:"")+" (בהשראת תמונה)",u:""});sv();render()}
+function addShop(){var t=$("st").value.trim();if(!t)return;S.shop.push({id:Date.now()+Math.random(),t:t,u:$("su").value.trim()});sv();render()}
+function setU(id){var s=S.shop.filter(function(x){return x.id==id})[0],v=$("u"+id);if(s&&v){s.u=v.value.trim();sv()}render()}
+function delS(id){S.shop=S.shop.filter(function(x){return x.id!=id});sv();render()}
+function compHTML(n){var h='<div class="card"><h2>✨ משהו דומה מהארון שלי</h2>';
+ if(!n.tags.length)return h+'<p class="mute">לא סומן מה רואים בתמונה, ולכן אין לי מה לחפש בארון. אפשר למחוק את התמונה ולהעלות אותה שוב עם סימון.</p></div>';
+ n.tags.forEach(function(cat){
+  var l=S.items.filter(function(i){return i.cat==cat}).map(function(i){return {i:i,s:anyIn(n.cols,i)?3:(allNeu(i)?1:0)}}).sort(function(a,b){return b.s-a.s}),b=l[0];
+  if(b&&b.s>=3)h+='<div class="piece">'+sw(b.i)+'<div>'+esc(b.i.name)+'<div class="mute">'+CATS[cat]+' · הצבע מתאים ✓</div></div></div>';
+  else h+='<div class="piece" style="align-items:flex-start">'+(b?sw(b.i):'<span class="sw"></span>')+'<div>'+(b?esc(b.i.name)+'<div class="mute">הכי קרוב שיש לך, בלי התאמת צבע</div>':'<b>חסר בארון: '+CATS[cat]+'</b>')+'<div class="mute"><a href="https://www.google.com/search?tbm=shop&amp;q='+encodeURIComponent(CATS[cat]+(n.cols[0]?" "+n.cols[0]:""))+'" target="_blank" rel="noopener noreferrer">חפשי באינטרנט ↗</a> · <button class="x" style="font-size:13px;color:var(--accent);margin:0" onclick="toShop('+n.id+',\''+cat+'\')">לרשימת הקניות</button></div></div></div>'});
+ return h+'</div>'}
+R.insp=function(){var n=IC?S.insp.filter(function(x){return x.id==IC})[0]:null,h=n&&!PI?compHTML(n):"";
+ h+='<div class="card"><h2>🖼️ לוח ההשראה</h2>';
+ if(IM)h+='<div class="quote">'+IM+'</div>';
+ if(!PI)h+='<p class="mute">העלי תמונה שמצאת בפינטרס או ברשתות (צילום מסך עובד מצוין). אזהה צבעים ואחפש בארון שלך משהו דומה. אי אפשר להדביק קישור ולקבל ממנו תמונה אוטומטית.</p><input type="file" id="fi" accept="image/*" onchange="onImg(this.files[0])">';
+ else h+='<img class="ph" src="'+PI.img+'"><p class="mute">צבעים שזיהיתי. לחצי כדי להסיר צבע לא רלוונטי:</p><div class="sws">'+PI.cols.map(function(c){return '<button class="emo'+(PI.off.indexOf(c)<0?' on':'')+'" style="padding:6px 10px" onclick="tgC(\''+c+'\')">'+dot(c)+' '+c+'</button>'}).join("")+'</div><p class="mute">מה רואים בתמונה?</p><div class="sws">'+Object.keys(CATS).map(function(k){return '<button class="emo'+(PI.tags.indexOf(k)>-1?' on':'')+'" style="padding:6px 10px" onclick="tgT(\''+k+'\')">'+CATS[k]+'</button>'}).join("")+'</div><input id="pn" placeholder="מה אהבת בלוק הזה?" value="'+qa(PI.n)+'"><input id="pu" placeholder="קישור למקור (לא חובה)" value="'+qa(PI.u)+'"><div class="row"><button class="btn" onclick="saveI()">שמירה בלוח</button><button class="btn ghost" onclick="PI=null;render()">ביטול</button></div>';
+ h+='</div>';
+ S.insp.slice().reverse().forEach(function(x){h+='<div class="card"><img class="ph" src="'+gI(x.id)+'"><div class="sws">'+x.cols.map(function(c){return dot(c)}).join("")+'</div>'+(x.tags.length?'<p class="mute">'+x.tags.map(function(k){return CATS[k]}).join(" · ")+'</p>':'')+(x.note?'<p>'+esc(x.note)+'</p>':'')+(x.link?'<p class="mute">'+lnk(x.link,"המקור ↗")+'</p>':'')+'<div class="row"><button class="btn" onclick="comp('+x.id+')">'+(IC==x.id?'סגירה':'נסי להרכיב דומה')+'</button><button class="btn ghost" style="flex:none" onclick="delI('+x.id+')">מחיקה</button></div></div>'});
+ h+='<div class="card"><h2>🛍️ רשימת קניות</h2><p class="mute">פריטים שחסרים לך. אפשר לצרף קישור לחנות.</p>'+S.shop.map(function(s){return '<div class="piece" style="display:block"><div style="display:flex"><span>'+esc(s.t)+(s.u?' · '+lnk(s.u,"לחנות ↗"):'')+'</span><button class="x" onclick="delS('+s.id+')">×</button></div>'+(s.u?'':'<div class="row" style="margin-top:6px"><input id="u'+s.id+'" placeholder="הדביקי קישור"><button class="btn ghost" style="flex:none" onclick="setU('+s.id+')">שמירה</button></div>')+'</div>'}).join("")+'<div class="row" style="margin-top:8px"><input id="st" placeholder="פריט שבא לי"><input id="su" placeholder="קישור (לא חובה)"></div><button class="btn" style="width:100%" onclick="addShop()">הוספה לרשימה</button></div>';
+ return h};
+R.intro=function(){return '<div class="card"><h2>ברוכה הבאה 🌸</h2><p>סטיילינג מהלב עוזרת להכיר את עצמך דרך הבגדים, בצעדים קטנים ובלי לחץ.</p><p><b>מה אפשר לעשות כאן:</b></p><p class="mute">להרכיב לוקים מהפריטים שיש לך כבר בארון, לקבל השראה, לבחור במסע שבו תוכלי להתחבר לעצמך דרך הבגדים שלך.</p><p><b>איפה נשמר המידע:</b></p><p class="mute">הכל נשמר רק בדפדפן של המכשיר הזה. אין חשבון, ואף אחד אחר לא רואה את התשובות והתמונות שלך. אם תחליפי מכשיר או תנקי את היסטוריית הדפדפן, הנתונים יימחקו.</p><p><b>חשוב לדעת:</b></p><p class="mute">האפליקציה היא כלי להתבוננות עצמית, ואינה תחליף לטיפול. אפשר לדלג על כל שאלה, ואם עולה משהו קשה, כדאי לדבר עם איש או אשת מקצוע.</p><button class="btn" style="width:100%" onclick="S.seen=1;sv();render()">בואי נתחיל</button></div>'};
+R.light=function(){
+ return '<div class="card"><h2>🌸 הלוק היומי שלי</h2><p class="mute">בחרי הזדמנות, ואם בא לך, גם איך את רוצה להרגיש.</p><div class="sws" id="ocs"></div><details'+(EM!="none"?' open':'')+'><summary>מה בא לי להרגיש היום? (אפשר לבחור עד 3)</summary><div class="emos" id="emos" style="margin-top:8px"></div></details><button class="btn" style="width:100%;margin-top:8px" onclick="gen()">הרכיבי לי לוק</button><div id="out"></div></div>'+
+ profCard()+'<div class="card"><h2>רוצה להעמיק?</h2><p class="mute">מסע שאלות קצר, צעד קטן כל יום ומעקב אחרי איך את מרגישה בבגדים שלך. אפשר לחזור הנה בכל רגע.</p><button class="btn ghost" onclick="setMode(\'deep\')">להתחיל את המסע</button></div>'};
+function setMode(m){S.mode=m;T="today";S.msg="";sv();render()}
+R.path=function(){
+ if(!P){var h='';PATHS.forEach(function(p){h+='<div class="card"><h2>'+p.e+' '+p.t+'</h2><p class="mute">'+p.d+'</p><button class="btn" onclick="P={id:\''+p.id+'\',i:0,item:\'\'};render()">להתחיל</button></div>'});
+  if(S.ans.length)h+='<details class="card"><summary>התשובות שלי ('+S.ans.length+')</summary>'+S.ans.slice(-8).reverse().map(function(a){return '<p><span class="mute">'+esc(a.q)+(a.item?' ('+esc(a.item)+')':'')+'</span><br>'+esc(a.a)+'</p>'}).join("")+'</details>';
+  return h}
+ var p=PATHS.filter(function(x){return x.id==P.id})[0],h='<div class="card"><div class="mute">'+p.t+'</div>';
+ if(p.need&&!P.item){if(!S.items.length)return h+'<p>כדי להתחיל צריך פריט בארון. אפשר להוסיף בלשונית “הארון”.</p><button class="btn ghost" onclick="tab(\'path\')">חזרה</button></div>';
+  return h+'<p class="q">איזה פריט נבדוק?</p><select id="pi">'+S.items.map(function(i){return '<option>'+esc(i.name)+'</option>'}).join("")+'</select><button class="btn" onclick="P.item=$(\'pi\').value;render()">מתחילות</button></div>'}
+ if(P.done){h+='<p class="q">נשמר 🌸</p><p>אין תשובות נכונות, רק מה שגילית.</p>';
+  if(p.id=="dare")h+='<p><b>מה היית רוצה ללבוש ולא מעזה?</b></p><input id="wf" placeholder="למשל: שמלה אדומה"><button class="btn" onclick="addWish()">הוספה לרשימת האומץ</button> ';
+  if(p.id=="event")h+='<button class="btn" onclick="tab(\'today\')">להרכבת לוק</button> ';
+  return h+'<button class="btn ghost" onclick="tab(\'path\')">חזרה</button></div>'}
+ h+='<p class="mute">'+(P.item?esc(P.item)+' · ':'')+'אפשר לענות על מה שמתאים ולדלג על השאר.</p>'+p.q.map(function(q,i){return '<p class="q" style="font-size:16px">'+q+'</p><textarea id="an'+i+'" placeholder="כתבי כאן, רק בשבילך" style="min-height:64px"></textarea>'}).join("")+'<div class="row"><button class="btn" onclick="saveA()">שמירה</button><button class="btn ghost" onclick="tab(\'path\')">חזרה</button></div></div>';
+ return h};
+function saveA(){var p=PATHS.filter(function(x){return x.id==P.id})[0];p.q.forEach(function(q,i){var e=$("an"+i),v=e?e.value.trim():"";if(v)S.ans.push({d:today(),p:P.id,q:q,a:v,item:P.item})});sv();P.done=1;render()}
+function linkW(id){var s=$("lk"+id),w=S.wish.filter(function(z){return z.id==id})[0],it=s?byId(s.value):null;if(w&&it){w.it=it.id;if(!it.dared)it.dare=true;sv()}render()}
+function addWish(){var v=$("wf").value.trim();if(v){S.wish.push({id:Date.now(),t:v});sv()}tab("dare")}
+function pcard(){var d=new Date(),ym=today().slice(0,7),M=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+ var cur=S.log.filter(function(x){return x.d.slice(0,7)==ym}),seen={},nc=[],days={};
+ S.log.filter(function(x){return x.d.slice(0,7)<ym}).forEach(function(x){(x.cols||[x.col]).forEach(function(c){if(c)seen[c]=1})});
+ cur.forEach(function(x){days[x.d]=1;(x.cols||[x.col]).forEach(function(c){if(c&&!seen[c]&&N.indexOf(c)<0&&nc.indexOf(c)<0)nc.push(c)})});
+ var dr=cur.reduce(function(a,x){return a+(x.dr||0)},0),av=cur.length?Math.round(cur.reduce(function(a,x){return a+x.f},0)/cur.length):0;
+ var line=!cur.length?"הכרטיס מתמלא ככל שעושים צעדים קטנים.":dr>0?"החודש העזתי לנסות משהו חדש.":nc.length?"החודש הכנסתי צבעים חדשים לחיים.":"המשכתי צעד אחרי צעד.";
+ return '<div class="pc"><div class="mute">'+M[d.getMonth()]+' '+d.getFullYear()+'</div><h2>ההתקדמות שלי</h2><div class="stats"><div><b>'+Object.keys(days).length+'</b>ימים של צעדים</div><div><b>'+nc.length+'</b>צבעים חדשים</div><div><b>'+dr+'</b>צעדים אמיצים</div></div>'+
+ (nc.length?'<div class="sws" style="justify-content:center">'+nc.map(function(c){return dot(c)}).join("")+'</div>':'')+
+ '<div class="lv">'+[1,2,3,4,5].map(function(i){return '<i class="'+(i<=S.lvl?'on':'')+'"></i>'}).join("")+'</div><div class="mute">שלב '+S.lvl+': '+LV[S.lvl]+'</div>'+
+ (av?'<div style="font-size:30px;margin-top:6px">'+FE[av-1]+'</div><div class="mute">התחושה הממוצעת החודש</div>':'')+
+ '<p style="margin:10px 0 0"><b>'+line+'</b></p><div class="mute" style="margin-top:8px">סטיילינג מהלב 🌸</div></div><p style="text-align:center;margin:0 0 6px"><a class="btn" href="'+waLink("ההתקדמות שלי ב״סטיילינג מהלב״ 🌸\n"+M[d.getMonth()]+" "+d.getFullYear()+"\nימים של צעדים: "+Object.keys(days).length+"\nצבעים חדשים: "+nc.length+"\nצעדים אמיצים: "+dr+"\n"+line)+'" target="_blank" rel="noopener noreferrer">📲 שליחה בוואטסאפ</a></p><p class="mute" style="text-align:center;margin:0 0 14px">אפשר גם לצלם מסך. הכרטיס לא כולל את התשובות והיומן שלך.</p>'}
+R.dare=function(){
+ var days={},cols={};S.log.forEach(function(x){days[x.d]=1;(x.cols||[x.col]).forEach(function(c){if(c)cols[c]=1})});
+ var dared=S.items.filter(function(x){return x.dared}).length;
+ var h=pcard()+'<div class="card"><h2>המסע שלי</h2><div class="lv">'+[1,2,3,4,5].map(function(i){return '<i class="'+(i<=S.lvl?'on':'')+'"></i>'}).join("")+'</div><div class="mute">שלב '+S.lvl+': '+LV[S.lvl]+'</div>'+
+ '<div class="stats"><div><b>'+Object.keys(days).length+'</b>ימים</div><div><b>'+Object.keys(cols).length+'</b>צבעים שניסיתי</div><div><b>'+dared+'</b>פריטים שהעזתי</div></div>';
+ if(Object.keys(cols).length)h+='<div class="sws">'+Object.keys(cols).map(function(c){return '<span class="sw" title="'+c+'" style="background:'+C[c]+'"></span>'}).join("")+'</div>';
+ if(S.log.length)h+='<p class="mute">התחושה ב־7 הצעדים האחרונים</p><div style="font-size:26px">'+S.log.slice(-7).map(function(x){return FE[x.f-1]}).join(" ")+'</div>';
+ else h+='<p class="mute">הצעד הראשון מחכה בלשונית “היום”.</p>';
+ h+='</div><div class="card"><h2>🔥 רשימת האומץ</h2><p class="mute">דברים שאת רוצה ללבוש ועוד לא מעזה.</p>'+
+ S.wish.map(function(w){var li=w.it?byId(w.it):null,lk=li?'<div class="mute">🔗 '+esc(li.name)+'</div>':(S.items.length&&!w.done?'<div class="row"><select id="lk'+w.id+'">'+S.items.map(function(i){return '<option value="'+i.id+'">'+esc(i.name)+'</option>'}).join("")+'</select><button class="btn ghost" style="flex:none" onclick="linkW('+w.id+')">יש לי כזה</button></div>':'');
+ return '<div class="piece" style="display:block"><div style="display:flex"><span'+(w.done?' style="opacity:.6"':'')+'>'+esc(w.t)+(w.done?' ✨':'')+'</span><button class="x" onclick="S.wish=S.wish.filter(function(z){return z.id!='+w.id+'});sv();render()">×</button></div>'+lk+'</div>'}).join("")+
+ '<div class="row" style="margin-top:8px"><input id="wf" placeholder="להוסיף משאלה"><button class="btn" style="flex:none" onclick="addWish()">+</button></div></div>';
+ if(S.log.length)h+='<details class="card"><summary>היומן שלי</summary>'+S.log.slice(-6).reverse().map(function(x){return '<p>'+FE[x.f-1]+' <span class="mute">'+x.d+'</span><br>'+esc(x.t)+(x.item?' <b>'+esc(x.item)+'</b>':'')+(x.note?'<br><i>'+esc(x.note)+'</i>':'')+'</p>'}).join("")+'</details>';
+ return h};
+var EI=null,EP=null;
+function edI(id){EI=id;EP=null;var i0=byId(id);XE=i0&&i0.xc?i0.xc.slice():[];render();window.scrollTo(0,0)}
+function editCard(){var it=EI?byId(EI):null;if(!it)return "";
+ var src=EP?EP.img:(it.img?gT(it.id):"");
+ return '<div class="card" style="border-color:var(--accent)"><h2>✏️ עריכת פריט</h2>'+(src?'<img class="ph" style="max-height:200px" src="'+src+'">':'')+
+ '<input id="en" value="'+qa(it.name)+'" placeholder="שם הפריט"><div class="row"><select id="ec">'+Object.keys(CATS).map(function(k){return '<option value="'+k+'"'+(k==it.cat?' selected':'')+'>'+CATS[k]+'</option>'}).join("")+'</select><select id="el">'+Object.keys(C).map(function(k){return '<option'+(k==it.col?' selected':'')+'>'+k+'</option>'}).join("")+'</select></div>'+
+ '<p class="mute">עוד צבעים בפריט (עד 2, לא חובה):</p><div id="esw">'+subSel(it.cat,"esb",it.sub||"")+'</div><div class="sws" id="xe">'+xch(XE,"Y")+'</div><input id="es" value="'+qa(it.story||"")+'" placeholder="הסיפור של הבגד (לא חובה)">'+
+ '<div class="row"><label class="btn ghost" style="text-align:center">📷 צילום<input type="file" accept="image/*" capture="environment" style="display:none" onchange="onEditImg(this.files[0])"></label><label class="btn ghost" style="text-align:center">🖼️ מהגלריה<input type="file" accept="image/*" style="display:none" onchange="onEditImg(this.files[0])"></label></div>'+
+ (src?'<button class="btn ghost" style="width:100%;margin-bottom:8px" onclick="rmImg()">הסרת התמונה</button>':'')+
+ '<label class="mute"'+(S.mode=="light"?' style="display:none"':'')+'><input type="checkbox" id="ed" style="width:auto;margin-inline-end:6px"'+(it.dare?' checked':'')+'>עוד לא מעזה ללבוש</label><br><br>'+
+ '<div class="row"><button class="btn" onclick="saveE()">שמירה</button><button class="btn ghost" onclick="EI=null;EP=null;render()">ביטול</button></div></div>'}
+function onEditImg(f){if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+ var nm=$("en").value,ct=$("ec").value,cl=$("el").value,dr=$("ed").checked,st=$("es").value,sb=$("esb")?$("esb").value:"";EP={img:c.toDataURL("image/jpeg",.7)};render();$("en").value=nm;$("ec").value=ct;$("esw").innerHTML=subSel(ct,"esb",sb);$("el").value=cl;$("ed").checked=dr;$("es").value=st};im.src=r.result};r.readAsDataURL(f)}
+function applyE(it){it.name=$("en").value.trim()||it.name;it.cat=$("ec").value;it.col=$("el").value;it.xc=XE.filter(function(c){return c!=it.col}).slice(0,2);it.story=$("es").value.trim();it.sub=$("esb")?$("esb").value:"";it.dare=$("ed").checked;if(it.dare)it.dared=false}
+function saveE(){var it=byId(EI);if(!it)return;applyE(it);
+ if(EP){try{localStorage.setItem("lookitem"+it.id,EP.img);it.img=1}catch(e){CM="התמונה לא נשמרה, אין מספיק מקום בדפדפן."}}
+ EI=null;EP=null;sv();render();CM=""}
+function rmImg(){var it=byId(EI);if(it){applyE(it);try{localStorage.removeItem("lookitem"+it.id)}catch(e){}it.img=0;sv()}EP=null;render()}
+R.closet=function(){
+ var h=editCard()+'<div class="card"><h2>להוסיף פריט</h2><input id="nm" placeholder="למשל: חולצת פשתן"><div class="row"><select id="cat">'+Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+CATS[k]+'</option>'}).join("")+'</select><select id="col">'+Object.keys(C).map(function(k){return '<option>'+k+'</option>'}).join("")+'</select></div>'+
+ '<p class="mute">עוד צבעים בפריט (עד 2, לא חובה):</p><div id="subw"></div><div class="sws" id="xc">'+xch(XC,"X")+'</div><input id="sty" placeholder="הסיפור של הבגד (לא חובה): מי נתן לי אותו? איזה זיכרון הוא נושא?">'+
+ '<div class="row"><label class="btn ghost" style="text-align:center">📷 צילום<input type="file" accept="image/*" capture="environment" style="display:none" onchange="onItemImg(this.files[0])"></label><label class="btn ghost" style="text-align:center">🖼️ מהגלריה<input type="file" accept="image/*" style="display:none" onchange="onItemImg(this.files[0])"></label></div>'+
+ (ITP?'<div class="piece"><img class="th" style="width:64px;height:64px" src="'+ITP.img+'"><span class="mute">התמונה תישמר עם הפריט. הצבע זוהה אוטומטית, אפשר לשנות אותו. את סוג הפריט (חולצה, נעליים וכו׳) צריך לבחור בעצמך.</span></div>':'')+(CM?'<p class="mute">'+CM+'</p>':'')+
+ '<label class="mute"'+(S.mode=="light"?' style="display:none"':'')+'><input type="checkbox" id="dr" style="width:auto;margin-inline-end:6px">יש לי אותו אבל עוד לא מעזה ללבוש</label><br><br><button class="btn" style="width:100%" onclick="add()">הוספה לארון</button><p class="mute">'+(S.items.length?'יש לך '+S.items.length+' פריטים.':'הארון ריק. אפשר להתחיל מכמה פריטים אהובים.')+'</p><button class="btn ghost" onclick="demo()">טעינת דוגמאות</button></div>';
+ Object.keys(CATS).forEach(function(c){var l=S.items.filter(function(i){return i.cat==c});if(!l.length)return;
+  h+='<div class="card"><h2>'+CATS[c]+'</h2><div class="grid">'+l.map(function(i){return '<div class="item">'+sw(i)+'<span>'+esc(i.name)+(i.dare?' 🔥':i.dared?' ✨':'')+'<small>'+cn(i)+(i.sub?' · '+esc(i.sub):'')+'</small>'+(i.story?'<small style="font-style:italic;margin-top:2px">♡ '+esc(i.story)+'</small>':'')+'</span><span style="margin-inline-start:auto;display:flex"><button aria-label="עריכה" onclick="edI('+i.id+')">✏️</button><button aria-label="מחיקה" onclick="del('+i.id+')">×</button></span></div>'}).join("")+'</div></div>'});
+ return h+(S.mode=="light"?'':'<p class="mute">🔥 עוד לא העזתי · ✨ כבר העזתי</p>')};
+var ITP=null,CM="";
+function onItemImg(f){if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+ var cl=topCols(c,1),nm=$("nm").value,ct=$("cat").value,dr=$("dr").checked,st=$("sty").value,sb=$("sub")?$("sub").value:"";ITP={img:c.toDataURL("image/jpeg",.7)};render();$("nm").value=nm;$("cat").value=ct;$("subw").innerHTML=subSel(ct,"sub",sb);$("dr").checked=dr;$("sty").value=st;if(cl[0]){$("col").value=cl[0];XC=cl.slice(1,3);$("xc").innerHTML=xch(XC,"X")}};im.onerror=function(){CM="לא הצלחתי לקרוא את התמונה. נסי קובץ אחר.";render();CM=""};im.src=r.result};r.readAsDataURL(f)}
+function add(){var n=$("nm").value.trim();if(!n&&!ITP)return;if(!n)n=CATS[$("cat").value].split(" /")[0]+" · "+$("col").value;var it={id:Date.now()+Math.random(),name:n,cat:$("cat").value,col:$("col").value,dare:$("dr").checked,xc:XC.filter(function(c){return c!=$("col").value}).slice(0,2),story:$("sty").value.trim(),sub:$("sub")?$("sub").value:""};
+ if(ITP){try{localStorage.setItem("lookitem"+it.id,ITP.img);it.img=1}catch(e){CM="הפריט נשמר בלי התמונה, כי אין מספיק מקום בדפדפן."}}
+ ITP=null;XC=[];S.items.push(it);sv();render();CM=""}
+function del(id){S.items=S.items.filter(function(i){return i.id!=id});try{localStorage.removeItem("lookitem"+id)}catch(e){}sv();render()}
+function demo(){[["חולצת פשתן","top","לבן"],["טופ בגוון ורוד","top","ורוד"],["ג׳ינס ישר","pants","ג׳ינס"],["חצאית מידי","skirt","ירוק"],["שמלה אדומה","dress","אדום",1],["ז׳קט בלייזר","jacket","שחור"],["סניקרס לבנות","shoes","לבן"],["צעיף כתום","acc","כתום"],["עגילים גדולים","acc","צהוב",1]].forEach(function(x){S.items.push({id:Date.now()+Math.random(),name:x[0],cat:x[1],col:x[2],dare:!!x[3]})});sv();render()}
+ld();mig();if(!S.mode)S.mode=(S.log.length||S.ans.length)?"deep":"light";render();
+</script>
+</body>
+</html>
